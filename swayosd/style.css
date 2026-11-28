@@ -1,20 +1,18 @@
 @import 'colors.css';
 
-/* Waybar-inspired style for swayosd */
+/* swayosd: rofi/swaync panel look */
 
-/* Window - frosted glass like waybar */
 window {
-    background:
-        
-        @surface;
-    border: 1px solid @on_surface;
+    background: @surface_container;
+    border: 1px solid @outline_variant;
     border-radius: 0;
+    box-shadow: 4px 4px 0 0 @surface_container_highest;
     margin: 0;
     padding: 2px 6px;
     min-height: 0px;
 }
 
-/* Container holding icon and label - like waybar modules */
+/* Container holding icon and label */
 #container {
     margin: 2px 2px;
     padding: 3px 4px;
@@ -22,23 +20,24 @@ window {
     color: @on_surface;
     opacity: 0.75;
     border-radius: 0;
-    font-weight: 500;
+    font-weight: 700;
     font-size: 12px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.4px;
     transition:
-        background-color 0.2s ease,
-        color 0.2s ease,
-        opacity 0.2s ease;
+        background-color 80ms linear,
+        color 80ms linear,
+        opacity 80ms linear;
 }
 
 #container:hover {
-    background: @surface_container_high;
+    background: @primary_container;
+    color: @on_primary_container;
     opacity: 1;
 }
 
 /* Progress bar trough */
 progressbar trough {
-    background-color: @surface-variant;
+    background-color: @surface_container_high;
     border-radius: 0;
     min-height: 8px;
     border: 1px solid @outline_variant;
@@ -57,7 +56,7 @@ progressbar progress {
 
 /* Icon */
 #icon {
-    color: @on-surface;
+    color: @on_surface;
     opacity: 0.75;
     margin-right: 6px;
     font-size: 12px;
@@ -65,8 +64,8 @@ progressbar progress {
 
 /* Label */
 #label {
-    color: @on-surface;
+    color: @on_surface;
     opacity: 0.75;
-    font-weight: 500;
+    font-weight: 700;
     font-size: 12px;
 }

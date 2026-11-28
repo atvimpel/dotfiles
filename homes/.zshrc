@@ -6,6 +6,9 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
+# skip Oh My Zsh insecure-directory checks (faster startup)
+ZSH_DISABLE_COMPFIX=true
+
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
@@ -78,7 +81,6 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting history-substring-searc
 source $ZSH/oh-my-zsh.sh
 
 # Starship prompt
-precmd() { export STARSHIP_LAST_STATUS=$? }
 eval "$(starship init zsh)"
 
 preexec() {
@@ -87,6 +89,7 @@ preexec() {
     echo "$PWD" > /tmp/current_cwd
 }
 precmd() {
+    export STARSHIP_LAST_STATUS=$?
     echo "$?" > /tmp/last_exit
     # command duration = now - when the last command started
     if [[ -f /tmp/last_command ]]; then
@@ -182,8 +185,8 @@ bindkey '^H' backward-kill-word
 bindkey '^ ' forward-word
 
 # playlist
-playlist() {
-    mpv --no-video --loop-playlist=inf 'https://music.youtube.com/playlist?list=PLceR-IJd9-lJPmrT4QLIx2_BuTFCy3NA-&si=gOJRu1MsB4H1oor1'
+lossless-music() {
+    mpv --no-video --shuffle --loop-playlist=inf ~/Projects/BitChord
 }
 
 # and it'd help if you didn't ask about this
@@ -290,4 +293,3 @@ toggle-docker-usb() {
   echo "Restarting Docker..."
   sudo systemctl restart docker
 }
-export PATH="$HOME/.npm-global/bin:$PATH"

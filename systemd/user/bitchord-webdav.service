@@ -1,0 +1,13 @@
+[Unit]
+Description=BitChord WebDAV server (Tailscale only)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/mari/.local/bin/wsgidav --config=/home/mari/.config/bitchord-webdav/wsgidav.yaml
+Restart=on-failure
+RestartSec=5
+Environment=PATH=/home/mari/.local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target

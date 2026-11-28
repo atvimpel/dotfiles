@@ -33,12 +33,12 @@
     "widgets": [
         "title",
         "mpris",
-        "buttons-grid#top",
-        "buttons-grid#compact",
+        "notifications",
         "backlight",
         "volume",
         "dnd",
-        "notifications"
+        "buttons-grid#top",
+        "buttons-grid#compact"
     ],
     "widget-config": {
         "title": {

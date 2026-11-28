@@ -1,0 +1,13 @@
+[Unit]
+Description=SSH tunnel to pix10:8129 via port 8022
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=accept-new -i /home/mari/.ssh/id_ed25519 -p 8022 -L 127.0.0.1:8129:127.0.0.1:8129 u0_a485@pix10
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=BitChord Local Addon Server
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/mari/.config/bitchord-addon/server.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

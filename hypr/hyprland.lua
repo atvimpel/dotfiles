@@ -25,7 +25,7 @@ hl.on("hyprland.start", function()
 	-- system services
 	hl.exec_cmd("udiskie --no-notify -t &")
 	hl.exec_cmd("paplay ~/.sounds/login.wav")
-	hl.exec_cmd("python ~/dotfiles/hypr/.config/hypr/scripts/sound_daemon.py")
+	hl.exec_cmd("python ~/dotfiles/hypr/scripts/sound_daemon.py")
 	hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=secrets")
 	hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 

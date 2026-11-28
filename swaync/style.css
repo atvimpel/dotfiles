@@ -57,78 +57,64 @@ row {
     -gtk-outline-radius: 0;
 }
 
-scrollbar {
-    background: @surface;
-    border-left: 2px solid @surface_container_low;
-    padding: 0;
-    min-width: 8px;
-}
-
-scrollbar slider {
-    background: @surface_container_low;
-    min-width: 6px;
-    min-height: 40px;
-    margin: 0;
-}
-
-scrollbar slider:hover {
-    background: @outline;
-}
-
-scrollbar button {
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    background: transparent;
-    border: none;
-    color: transparent;
-}
-
-entry {
-    background: @surface_container;
-    color: @on_surface;
-    border: 2px solid @surface_container_low;
-    border-radius: 0;
-    padding: 6px 10px;
-    caret-color: @primary;
-    box-shadow: none;
-}
-
-entry:focus {
-    border-color: @primary;
-    box-shadow: none;
-}
-
 /* ── OSD popup window position ────────────────────────────── */
 
 window#osd {
     margin: 1030px 0 0 1820px;
 }
 
-/* ── Control center chrome ────────────────────────────────── */
+/* ── Control center chrome: rofi panel frame ──────────────── */
 
 .control-center {
-    background: @surface;
-    border: 2px solid @surface_container_low;
-    box-shadow: 6px 6px 0 0 @surface_container_lowest;
+    background: @surface_container;
+    border: 1px solid @outline_variant;
+    box-shadow: 4px 4px 0 0 @surface_container_highest;
     margin: 0;
     padding: 0;
     min-width: 360px;
 }
 
-/* ── Widget strip ─────────────────────────────────────────── */
+/* ── Shared panel blocks: same frame as the rofi panel ────── */
 
-.widgets > .widget {
+.widget-title,
+.widget-mpris,
+.widget-backlight,
+.widget-volume,
+.widget-dnd,
+.widget-buttons-grid {
     background: @surface_container;
+    border: 1px solid @outline_variant;
+    box-shadow: 4px 4px 0 0 @surface_container_highest;
     margin: 6px 6px 0 6px;
-    padding: 12px 14px;
-    border-radius: 0;
-    border: 2px solid @surface_container_low;
-    box-shadow: 4px 4px 0 0 @surface_container_lowest;
+    padding: 10px 14px;
 }
 
-.widgets > .widget:last-child {
-    margin-bottom: 6px;
+.widget-buttons-grid {
+    padding: 10px;
+}
+
+.widget-buttons-grid > flowbox {
+    background: transparent;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild {
+    padding: 3px;
+    outline: none;
+}
+
+.widget-buttons-grid.top > flowbox > flowboxchild > button {
+    padding: 0 14px;
+    min-width: 80px;
+}
+
+.widget-buttons-grid.compact > flowbox > flowboxchild > button {
+    min-width: 46px;
+}
+
+.widget-buttons-grid.top > flowbox > flowboxchild > button label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
 }
 
 /* ── Section labels ───────────────────────────────────────── */
@@ -141,42 +127,44 @@ window#osd {
     box-shadow: none;
 }
 
-.widget-label > label {
+.widget-label > label,
+.widget-label.display_label > label,
+.widget-label.sound_label > label {
     color: @on_surface_variant;
-    font-family: "Zalando Sans", "Monaspace Argon Var";
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 1.4px;
     text-transform: uppercase;
 }
 
-.widget-label.display_label,
-.widget-label.sound_label {
-    background: transparent;
-    padding: 0 0 4px 0;
-    border: none;
+/* ── Title bar ────────────────────────────────────────────── */
+
+.widget-title > label {
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.2px;
+    color: @on_surface;
 }
 
-.widget-label.display_label > label,
-.widget-label.sound_label > label {
-    font-family: "Zalando Sans", "Monaspace Argon Var";
+.widget-title > button {
+    background: @surface_container_high;
+    border: 1px solid @outline_variant;
+    color: @on_surface;
+    padding: 4px 10px;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: @on_surface_variant;
+    box-shadow: 2px 2px 0 0 @surface_container_highest;
+    transition: background-color 80ms linear, box-shadow 80ms linear;
 }
 
-/* ── Grouped sliders (display / sound) ───────────────────── */
-
-.widgets > .widget-backlight,
-.widgets > .widget-volume {
-    background: @surface_container;
-    padding: 10px 14px;
-    margin: 6px 6px 0 6px;
-    border: 2px solid @surface_container_low;
-    box-shadow: 4px 4px 0 0 @surface_container_lowest;
+.widget-title > button:hover {
+    background: @primary_container;
+    color: @on_primary_container;
+    border-color: @primary;
+    box-shadow: none;
 }
+
+/* ── Sliders (backlight / volume) ─────────────────────────── */
 
 .widget-volume label,
 .widget-backlight label {
@@ -186,11 +174,8 @@ window#osd {
     min-width: 22px;
 }
 
-/* ── Sliders ──────────────────────────────────────────────── */
-
 scale trough {
-    background-color: @surface_container_low;
-    border-radius: 0;
+    background-color: @surface_container_high;
     border: none;
     box-shadow: none;
     min-height: 8px;
@@ -198,17 +183,14 @@ scale trough {
 
 scale highlight {
     background-color: @primary;
-    border-radius: 0;
     box-shadow: none;
 }
 
 scale slider {
     background-color: @on_surface;
     margin: -7px 0;
-    border-radius: 0;
-    border: 2px solid @surface_container_lowest;
-    box-shadow: 2px 2px 0 0 @surface_container_lowest;
-    outline: none;
+    border: 1px solid @outline_variant;
+    box-shadow: 2px 2px 0 0 @surface_container_highest;
     min-width: 14px;
     min-height: 14px;
 }
@@ -216,16 +198,10 @@ scale slider {
 /* ── DND toggle ───────────────────────────────────────────── */
 
 .widget-dnd {
-    background: @surface_container;
     color: @on_surface;
-    padding: 10px 14px;
-    margin: 6px 6px 0 6px;
-    border: 2px solid @surface_container_low;
-    box-shadow: 4px 4px 0 0 @surface_container_lowest;
 }
 
 .widget-dnd > label {
-    font-family: "Zalando Sans", "Monaspace Argon Var";
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.6px;
@@ -233,12 +209,10 @@ scale slider {
 }
 
 .widget-dnd > switch {
-    border-radius: 0;
-    background: @surface_container_low;
-    outline: none;
+    background: @surface_container_high;
     min-width: 48px;
     min-height: 22px;
-    border: 2px solid @surface_container_lowest;
+    border: 1px solid @outline_variant;
 }
 
 .widget-dnd > switch:checked {
@@ -247,7 +221,6 @@ scale slider {
 }
 
 .widget-dnd > switch slider {
-    border-radius: 0;
     min-width: 22px;
     min-height: 22px;
     background: @on_primary;
@@ -255,62 +228,23 @@ scale slider {
     box-shadow: none;
 }
 
-.widget-dnd > switch:focus {
-    outline: none;
-    box-shadow: none;
-}
-
 /* ── Button grids ─────────────────────────────────────────── */
 
-.widget-buttons-grid {
-    background: @surface_container;
-    margin: 6px 6px 0 6px;
-    padding: 10px;
-    border: 2px solid @surface_container_low;
-    border-radius: 0;
-    box-shadow: 4px 4px 0 0 @surface_container_lowest;
-}
-
-.widget-buttons-grid > flowbox {
-    background: transparent;
-}
-
-.widget-buttons-grid > flowbox > flowboxchild {
-    padding: 3px;
-    outline: none;
-}
-
 .widget-buttons-grid > flowbox > flowboxchild > button {
-    background: @surface;
+    background: @surface_container_high;
     color: @on_surface;
-    border-radius: 0;
-    border: 2px solid @surface_container_low;
+    border: 1px solid @outline_variant;
     min-height: 46px;
-    outline: none;
-    box-shadow: 3px 3px 0 0 @surface_container_lowest;
+    box-shadow: 2px 2px 0 0 @surface_container_highest;
     transition: box-shadow 80ms linear,
                 background-color 80ms linear,
                 color 80ms linear;
 }
 
-.widget-buttons-grid.top > flowbox > flowboxchild > button {
-    padding: 0 14px;
-    min-width: 80px;
-}
-
-.widget-buttons-grid.top > flowbox > flowboxchild > button label {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}
-
-.widget-buttons-grid.compact > flowbox > flowboxchild > button {
-    min-width: 46px;
-    font-size: 13px;
-}
-
 .widget-buttons-grid > flowbox > flowboxchild > button:hover {
-    background: @surface_container_high;
+    background: @primary_container;
+    color: @on_primary_container;
+    border-color: @primary;
     box-shadow: none;
 }
 
@@ -318,16 +252,12 @@ scale slider {
     background: @primary;
     color: @on_primary;
     border-color: @primary;
-    box-shadow: 3px 3px 0 0 @surface_container_lowest;
+    box-shadow: none;
 }
 
 /* ── MPRIS — Now Playing ──────────────────────────────────── */
 
 .widget-mpris {
-    background: @surface_container;
-    border: 2px solid @surface_container_low;
-    box-shadow: 4px 4px 0 0 @surface_container_lowest;
-    margin: 6px 6px 0 6px;
     padding: 10px;
 }
 
@@ -340,18 +270,16 @@ scale slider {
 }
 
 .widget-mpris-album-art {
-    border-radius: 0;
     min-width: 44px;
     min-height: 44px;
     max-width: 44px;
     max-height: 44px;
-    background: @surface_container_low;
-    border: 2px solid @surface_container_lowest;
-    box-shadow: 2px 2px 0 0 @surface_container_lowest;
+    background: @surface_container_high;
+    border: 1px solid @outline_variant;
+    box-shadow: 2px 2px 0 0 @surface_container_highest;
 }
 
 .widget-mpris-title {
-    font-family: "Zalando Sans", "Monaspace Argon Var";
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.2px;
@@ -367,26 +295,24 @@ scale slider {
 .widget-mpris-player button {
     background: transparent;
     border: none;
-    border-radius: 0;
     color: @on_surface_variant;
     padding: 6px 8px;
-    outline: none;
     transition: background-color 80ms linear, color 80ms linear;
 }
 
 .widget-mpris-player button:hover {
-    background: @primary;
-    color: @on_primary;
+    background: @primary_container;
+    color: @on_primary_container;
 }
 
 /* ── Notification list ────────────────────────────────────── */
 
 .notification-group {
-    background: transparent;
-    padding: 0;
+    background: @surface_container;
+    border: 1px solid @outline_variant;
+    box-shadow: 4px 4px 0 0 @surface_container_highest;
     margin: 6px 6px 0 6px;
-    border: 2px solid @surface_container_low;
-    box-shadow: 4px 4px 0 0 @surface_container_lowest;
+    padding: 0;
 }
 
 .notification-group > box {
@@ -397,12 +323,11 @@ scale slider {
 }
 
 .notification {
-    background: @on_surface;
+    background: @surface;
     padding: 10px 12px;
     margin: 0;
-    border-radius: 0;
-    border-bottom: 1px solid @surface_container_low;
-    border-left: 4px solid @surface_container_low;
+    border-bottom: 1px solid @outline_variant;
+    border-left: 2px solid transparent;
     box-shadow: none;
     transition: border-left-color 120ms linear,
                 background-color 120ms linear;
@@ -418,7 +343,6 @@ scale slider {
 }
 
 .notification-summary {
-    font-family: "Zalando Sans", "Monaspace Argon Var";
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.2px;
@@ -439,36 +363,32 @@ scale slider {
 }
 
 .notification-action {
-    background: @surface;
-    border-radius: 0;
-    border: 2px solid @surface_container_low;
+    background: @surface_container_high;
+    border: 1px solid @outline_variant;
     color: @on_surface;
     padding: 4px 12px;
     margin: 4px 3px 0;
     font-size: 13px;
     font-weight: 700;
-    outline: none;
-    box-shadow: 2px 2px 0 0 @surface_container_lowest;
+    box-shadow: 2px 2px 0 0 @surface_container_highest;
     transition: background-color 80ms linear,
                 color 80ms linear,
                 box-shadow 80ms linear;
 }
 
 .notification-action:hover {
-    background: @primary;
-    color: @on_primary;
+    background: @primary_container;
+    color: @on_primary_container;
     border-color: @primary;
     box-shadow: none;
 }
 
 .close-button {
     background: transparent;
-    border-radius: 0;
     border: none;
     color: @on_surface_variant;
     min-width: 22px;
     min-height: 22px;
-    outline: none;
     font-size: 13px;
     transition: background-color 80ms linear, color 80ms linear;
 }
@@ -478,53 +398,15 @@ scale slider {
     color: @on_error_container;
 }
 
-/* ── Title bar ────────────────────────────────────────────── */
-
-.widget-title {
-    background: @surface_container;
-    border: 2px solid @surface_container_low;
-    box-shadow: 4px 4px 0 0 @surface_container_lowest;
-    margin: 6px 6px 0 6px;
-    padding: 10px 14px;
-}
-
-.widget-title > label {
-    font-family: "Zalando Sans", "Monaspace Argon Var";
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.2px;
-    color: @on_surface;
-}
-
-.widget-title > button {
-    background: @surface;
-    border: 2px solid @surface_container_low;
-    border-radius: 0;
-    color: @on_surface;
-    padding: 4px 10px;
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 2px 2px 0 0 @surface_container_lowest;
-    transition: background-color 80ms linear, box-shadow 80ms linear;
-}
-
-.widget-title > button:hover {
-    background: @primary;
-    color: @on_primary;
-    border-color: @primary;
-    box-shadow: none;
-}
-
 /* ── Popup notifications ──────────────────────────────────── */
 
 .notification-popup {
-    background: @on_primary;
-    border-radius: 0;
+    background: @surface_container;
     margin-top: 8px;
     padding: 12px 14px;
-    border: 2px solid @surface_container_low;
-    border-left: 4px solid @primary;
-    box-shadow: 4px 4px 0 0 @surface_container_lowest;
+    border: 1px solid @outline_variant;
+    border-left: 2px solid @primary;
+    box-shadow: 4px 4px 0 0 @surface_container_highest;
 }
 
 .notification-popup .notification-icon {
@@ -533,7 +415,6 @@ scale slider {
     max-width: 28px;
     max-height: 28px;
     margin-right: 10px;
-    border-radius: 0;
 }
 
 .notification-popup image {
@@ -543,7 +424,6 @@ scale slider {
 }
 
 .notification-popup .notification-summary {
-    font-family: "Zalando Sans", "Monaspace Argon Var";
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.2px;
