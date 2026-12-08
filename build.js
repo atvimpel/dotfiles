@@ -326,4 +326,4 @@ ${swatches.map(s => {
   say('.brand/dist/preview.html');
 })();
 
-console.log(`\n✨ build complete — ${A.typography.sans.family} / ${A.typography.mono.family} / r${A.shape.corner_radius}`);
+console.log(`\nChanges applied. ${A.typography.sans.family} / ${A.typography.mono.family} / r${A.shape.corner_radius}`);

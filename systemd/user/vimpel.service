@@ -1,0 +1,15 @@
+[Unit]
+Description=Vimpel chat server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/mari/.local/share/vimpel
+Environment=PORT=8800
+Environment=VIMPEL_DATA_DIR=/home/mari/.local/state/vimpel
+ExecStart=/home/mari/.local/share/vimpel/venv/bin/python -m backend.server
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

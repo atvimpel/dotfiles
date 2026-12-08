@@ -15,9 +15,9 @@ return {
           preset = "modern", -- Kept your modern layout, but stripped the clutter below
         },
         win = {
-          input = { border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" } },
-          list = { border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" } },
-          preview = { border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" } },
+          input = { border = "none" },
+          list = { border = "none" },
+          preview = { border = "none" },
         },
       },
       explorer = {

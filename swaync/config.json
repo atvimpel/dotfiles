@@ -1,14 +1,14 @@
 {
     "$schema": "/etc/xdg/swaync/configSchema.json",
-    "positionX": "left",
-    "positionY": "top",
-    "control-center-positionX": "left",
-    "control-center-positionY": "top",
+    "positionX": "right",
+    "positionY": "bottom",
+    "control-center-positionX": "right",
+    "control-center-positionY": "bottom",
     "control-center-margin-top": 14,
     "control-center-margin-bottom": 14,
     "control-center-margin-right": 14,
     "control-center-margin-left": 14,
-    "control-center-width": 400,
+    "control-center-width": 200,
     "control-center-height": 1000,
     "fit-to-screen": false,
     "layer-shell-cover-screen": true,
@@ -31,9 +31,9 @@
     "hide-on-action": false,
     "script-fail-notify": true,
     "widgets": [
+        "notifications",
         "title",
         "mpris",
-        "notifications",
         "backlight",
         "volume",
         "dnd",
@@ -42,7 +42,7 @@
     ],
     "widget-config": {
         "title": {
-            "text": "RECENTLY MISSED",
+            "text": "Recently missed",
             "clear-all-button": true,
             "button-text": "Clear all"
         },
@@ -119,7 +119,8 @@
             ]
         },
         "notifications": {
-            "vexpand": true
+            "vexpand": true,
+            "text-empty": ""
         },
         "inhibitors": {
             "text": "Inhibitors",

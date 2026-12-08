@@ -18,11 +18,10 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 -- Basic setup
-vim.opt.termguicolors = true
+vim.opt.termguicolors = false
 vim.opt.list = false
 vim.opt.clipboard = "unnamedplus"
 vim.opt.mouse = "a"
-vim.g.lazyvim_check_order = false
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
@@ -40,10 +39,51 @@ vim.opt.updatetime = 250
 vim.opt.timeoutlen = 400
 vim.opt.undofile = true
 vim.opt.confirm = true
+vim.opt.laststatus = 0 -- bottom statusline killed; lualine bar lives in winbar
+vim.opt.showtabline = 0
+
+vim.cmd.colorscheme("matugen")
 
 -- Line numbers
 vim.opt.number = true
 vim.opt.relativenumber = false
+
+-- load option modules
+require("config.options")
+require("config.keymaps")
+require("config.autocmds")
+
+-- LSP config via nvim's built-in API (no deprecated nvim-lspconfig framework)
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+local on_attach = function(_, bufnr)
+  local map = function(keys, func, desc)
+    vim.keymap.set("n", keys, func, { buffer = bufnr, desc = desc })
+  end
+  map("K", vim.lsp.buf.hover, "Hover documentation")
+  map("gd", vim.lsp.buf.definition, "Go to definition")
+  map("gr", vim.lsp.buf.references, "Go to references")
+  map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+  map("<leader>ca", vim.lsp.buf.code_action, "Code action")
+end
+
+vim.lsp.config("pyright", {
+  on_attach = on_attach,
+  capabilities = capabilities,
+})
+vim.lsp.enable("pyright")
+
+vim.lsp.config("lua_ls", {
+  on_attach = on_attach,
+  capabilities = capabilities,
+  settings = {
+    Lua = {
+      diagnostics = {
+        globals = { "vim" },
+      },
+    },
+  },
+})
+vim.lsp.enable("lua_ls")
 
 -- Load custom plugin spec
 require("lazy").setup({

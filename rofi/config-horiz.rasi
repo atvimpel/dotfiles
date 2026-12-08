@@ -23,7 +23,7 @@ configuration {
 /* ── Bottom-anchored panel: shared frame with config.rasi ── */
 window {
     background-color:       @surface-container;
-    border:                 1px;
+    border:                 1.5px;
     border-color:           @outline-variant;
     border-radius:          0;
     width:                  560px;
@@ -49,7 +49,7 @@ mainbox {
 /* ── Search bar: shared with config.rasi ────────────────── */
 inputbar {
     background-color:       @surface-container-high;
-    border:                 1px;
+    border:                 1.5px;
     border-color:           @outline-variant;
     text-color:             @on-surface;
     border-radius:          0;
@@ -70,7 +70,7 @@ prompt {
 
 entry {
     text-color:             @on-surface;
-    font:                   "Zalando Sans SemiExpanded Bold 16";
+    font:                   "Adwaita Sans Black 16";
     placeholder:            "Search apps...";
     placeholder-color:      @on-surface-variant;
     cursor-color:           @primary;

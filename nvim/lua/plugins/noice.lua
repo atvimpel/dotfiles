@@ -28,15 +28,19 @@ return {
       views = {
         cmdline_popup = {
           position = {
-            row = "100%", -- Completely forces the input layout down to overlap the status line
-            col = "0%",
+            row = "40%",
+            col = "50%",
           },
           size = {
-            width = "100%", -- Spans edge to edge to seamlessly cover your powerline bar
+            width = 60,
             height = "auto",
           },
           border = {
-            style = "none", -- No borders so it seamlessly hides the status bar under it
+            style = "single", -- subtle border around the cmdline popup
+            text = {
+              top = " cmdline ",
+              top_align = "center",
+            },
           },
           win_options = {
             foldenable = false,

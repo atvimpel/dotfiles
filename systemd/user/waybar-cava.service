@@ -1,0 +1,10 @@
+[Unit]
+Description=cava frame feed for waybar adaptive module
+
+[Service]
+# Change the path if adaptive.py lives somewhere else.
+ExecStart=/usr/bin/python3 /home/mari/dotfiles/waybar/scripts/adaptive.py --cava-daemon
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

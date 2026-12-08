@@ -1,4 +1,4 @@
-vim.opt.termguicolors = true -- matugen writes guifg/guibg; nvim ignores them without this
+vim.opt.termguicolors = false -- respect terminal ANSI colors
 vim.opt.list = false
 
 -- system clipboard (Wayland: needs wl-clipboard; X11: needs xclip/xsel)
@@ -8,7 +8,7 @@ vim.opt.mouse = "a"
 -- ── LINE NUMBER DESIGN CONFIGURATION ──
 vim.opt.number = true
 vim.opt.relativenumber = false
-vim.opt.laststatus = 3
+vim.opt.laststatus = 0 -- bottom statusline killed; lualine bar lives in winbar instead
 vim.opt.fillchars = { eob = " ", vert = "│", fold = "·", foldopen = "▾", foldclose = "▸" }
 vim.opt.listchars = { tab = "→ ", trail = "·", nbsp = "␣" }
 vim.opt.breakindent = true

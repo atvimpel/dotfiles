@@ -1,7 +1,7 @@
 @import "colors.css";
 
 * {
-    font-family: "Zalando Sans", "Monaspace Argon Var";
+    font-family: "Zalando Sans", "Monaspace Neon Var";
     font-size: 13px;
     outline: none;
     border-radius: 0px;
@@ -66,9 +66,7 @@ window#osd {
 /* ── Control center chrome: rofi panel frame ──────────────── */
 
 .control-center {
-    background: @surface_container;
-    border: 1px solid @outline_variant;
-    box-shadow: 4px 4px 0 0 @surface_container_highest;
+    background: transparent;
     margin: 0;
     padding: 0;
     min-width: 360px;
@@ -435,4 +433,8 @@ scale slider {
     color: @on_surface_variant;
     margin-top: 2px;
     line-height: 1.45;
+}
+
+.notifications .placeholder {
+    display: none;
 }

@@ -104,7 +104,7 @@ hl.config({
 	},
 
 	general = {
-		border_size = 1,
+		border_size = 2,.5,
 		gaps_in = 5,
 		gaps_out = 6,
 		resize_on_border = false,

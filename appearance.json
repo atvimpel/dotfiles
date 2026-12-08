@@ -12,7 +12,7 @@
       "size_2xs": 10
     },
     "mono": {
-      "family": "Monaspace Argon Var",
+      "family": "Monaspace Neon Var",
       "size_base": 10,
       "size_sm": 12,
       "size_xs": 11
@@ -28,7 +28,7 @@
       "family": "Monaspace Krypton Var"
     },
     "search": {
-      "family": "Zalando Sans SemiExpanded Bold",
+      "family": "Adwaita Sans Black",
       "size": 16
     },
     "weight": {
@@ -50,9 +50,9 @@
 
   "border": {
     "style": "solid",
-    "width_thick": 3,
-    "width_medium": 2,
-    "width_thin": 1,
+    "width_thick": 4,
+    "width_medium": 3,
+    "width_thin": 2,
     "width_hairline": 0
   },
 

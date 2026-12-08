@@ -13,6 +13,7 @@
     "modules-left": [
       "custom/adaptive",
       "custom/adaptive-extra",
+      "custom/cava",
       "custom/clock",
       "custom/space",
       "custom/updates",
@@ -70,6 +71,13 @@
       "signal": 8,
       "on-click": "swaync-client -t -sw",
       "on-click-right": "swaync-client -d -sw"
+    },
+    "custom/cava": {
+      "exec": "~/.config/waybar/scripts/adaptive.py --cava-stream",
+      "rotate": 90,
+      "return-type": "json",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/adaptive.py --play-pause"
     },
     "custom/clock": {
       "exec": "~/.config/waybar/scripts/clock.sh",

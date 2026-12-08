@@ -186,8 +186,10 @@ bindkey '^ ' forward-word
 
 # playlist
 lossless-music() {
-    mpv --no-video --shuffle --loop-playlist=inf ~/Projects/BitChord
+    mpv --no-video --shuffle --loop-playlist=inf ~/Music/lossless-music
 }
+
+alias bitchord="/home/mari/Downloads/BitChord-1.10.1-linux-x86_64.AppImage & disown" 
 
 # and it'd help if you didn't ask about this
 telling-aviv() {

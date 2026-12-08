@@ -21,12 +21,12 @@ configuration {
 /* ── Floating panel: shared frame with config-horiz ─────── */
 window {
     background-color:       @surface-container;
-    border:                 1px;
+    border:                 1.5px;
     border-color:           @outline-variant;
     border-radius:          0;
     width:                  15%;
-    location:               northwest;
-    anchor:                 northwest;
+    location:               southwest;
+    anchor:                 southwest;
     y-offset:               10px;
     x-offset:               10px;
     shadow:                 true;
@@ -47,7 +47,7 @@ mainbox {
 /* ── Search bar: shared with config-horiz ───────────────── */
 inputbar {
     background-color:       @surface-container-high;
-    border:                 1px;
+    border:                 1.5px;
     border-color:           @outline-variant;
     text-color:             @on-surface;
     border-radius:          0;
@@ -66,7 +66,7 @@ prompt {
 
 entry {
     text-color:             @on-surface;
-    font:                   "Zalando Sans SemiExpanded Bold 16";
+    font:                   "Adwaita Sans Black 16";
     placeholder:            "Search apps...";
     placeholder-color:      @on-surface-variant;
     cursor-color:           @primary;
@@ -154,7 +154,7 @@ element selected urgent element-text {
 /* ── Hint footer (-mesg) ────────────────────────────────── */
 message {
     background-color:       transparent;
-    border:                 1px 0 0 0;
+    border:                 1.5px 0 0 0;
     border-color:           @outline-variant;
     padding:                6px 10px 0 10px;
     margin:                 0;
