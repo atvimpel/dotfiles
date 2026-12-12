@@ -1,31 +1,30 @@
 [
   {
-    "name": "rightbar",
     "layer": "top",
-    "position": "right",
+    "position": "top",
     "margin-top": 0,
-    "margin-bottom": 4,
-    "margin-left": 5,
-    "margin-right": 10,
+    "margin-top": 4,
+    "margin-left": 120,
+    "margin-right": 120,
     "spacing": 10,
-    "fixed-center": false,
+    "fixed-center": true,
     "mode": "dock",
     "modules-left": [
-      "custom/adaptive",
-      "custom/adaptive-extra",
-      "custom/cava",
-      "custom/clock",
-      "custom/space",
+      "group/adaptive",
+      "hyprland/workspaces"
+    ],
+    "modules-right": [
+      "group/system",
+      "tray",
       "custom/updates",
       "hyprland/submap"
     ],
-    "modules-center": [],
-    "modules-right": [],
+    "modules-center": ["wlr/taskbar"],
     "tooltip": true,
     "custom/space": {
       "tooltip": true,
       "format": "{text}",
-      "rotate": 90,
+      "rotate": 0,
       "exec": "~/.config/waybar/scripts/workspace.sh",
       "escape": false,
       "return-type": "json",
@@ -37,10 +36,10 @@
     "hyprland/submap": {
       "format": "{}",
       "tooltip": true,
-      "rotate": 90
+      "rotate": 0
     },
     "group/system": {
-      "orientation": "vertical",
+      "orientation": "horizontal",
       "modules": [
         "network",
         "pulseaudio",
@@ -48,10 +47,28 @@
       ],
       "on-click": "swaync-client -t -sw"
     },
+    "group/adaptive": {
+      "orientation": "horizontal",
+      "modules": [
+      "custom/adaptive-extra",      
+      "custom/adaptive"
+      ]
+    },
+    "wlr/taskbar": {
+      "format": "{icon}",
+      "icon-size": 16,
+      "icon-theme": "Papirus",
+      "tooltip-format": "{title}",
+      "on-click": "activate",
+      "on-click-middle": "close",
+      "on-click-right": "minimize",
+      "all-outputs": false,
+      "active-first": false
+    },
     "custom/adaptive": {
       "interval": 0.1,
       "format": "{}",
-      "rotate": 90,
+      "rotate": 0,
       "tooltip": true,
       "exec": "~/.config/waybar/scripts/adaptive.py",
       "return-type": "json",
@@ -64,7 +81,7 @@
     "custom/adaptive-extra": {
       "interval": 0.5,
       "format": "{}",
-      "rotate": 90,
+      "rotate": 0,
       "tooltip": true,
       "exec": "~/.config/waybar/scripts/adaptive.py --extra",
       "return-type": "json",
@@ -72,39 +89,17 @@
       "on-click": "swaync-client -t -sw",
       "on-click-right": "swaync-client -d -sw"
     },
-    "custom/cava": {
-      "exec": "~/.config/waybar/scripts/adaptive.py --cava-stream",
-      "rotate": 90,
-      "return-type": "json",
-      "tooltip": false,
-      "on-click": "~/.config/waybar/scripts/adaptive.py --play-pause"
-    },
-    "custom/clock": {
-      "exec": "~/.config/waybar/scripts/clock.sh",
-      "return-type": "json",
-      "markup": true,
-      "escape": false,
-      "rotate": 90,
-      "on-click": "yad --calendar --title=Calendar --width=320 --height=280 --posx=200 --posy=30 --button=gtk-close:1 --close-on-unfocus"
-    },
     "custom/updates": {
       "interval": 300,
       "format": "{}",
       "font": "Monaspace Argon",
-      "rotate": 90,
+      "rotate": 0,
       "exec": "python3 ~/.config/waybar/scripts/updates.py",
       "return-type": "json",
       "tooltip": true,
       "on-click": "kitty -e sh -c 'checkupdates && yay -Qu --aur'",
       "on-click-right": "bash -c 'yay -Syu'"
     },
-    "custom/bt-battery": {
-      "interval": 10,
-      "format": "{}",
-      "exec": "~/.config/waybar/scripts/bt-status.py",
-      "return-type": "json",
-      "on-click": "blueberry"
-    },
     "network": {
       "tooltip": true,
       "tooltip-format": "Network: <b>{essid}</b>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
@@ -134,95 +129,19 @@
         ]
       },
       "tooltip-format": "Volume: {volume}%"
-    },
-    "backlight": {
-      "format": "{icon}",
-      "format-icons": [
-        "\udb80\udcde",
-        "\udb80\udcdf",
-        "\udb80\udce0"
-      ],
-      "tooltip-format": "Brightness: {percent}%"
-    }
-  },
-  {
-    "layer": "top",
-    "position": "right",
-    "width": 10,
-    "margin-top": 0,
-    "margin-bottom": 4,
-    "margin-left": 0,
-    "margin-right": 0,
-    "spacing": 6,
-    "fixed-center": false,
-    "modules-left": [
-      "wlr/taskbar",
-      "group/system",
-      "tray"
-    ],
-    "tooltip": true,
-    "group/system": {
-      "orientation": "vertical",
-      "modules": [
-        "network",
-        "pulseaudio",
-        "backlight"
-      ],
-      "on-click": "swaync-client -t -sw"
-    },
-    "pulseaudio": {
-      "format": "{icon}",
-      "on-click": "pavucontrol",
-      "format-muted": "{icon}",
-      "format-icons": {
-        "default": [
-          "\udb81\udd7f",
-          "\udb81\udd80",
-          "\udb81\udd7e"
-        ]
-      },
-      "tooltip-format": "Volume: {volume}%"
-    },
-    "backlight": {
-      "format": "{icon}",
-      "format-icons": [
-        "\udb80\udcde",
-        "\udb80\udcdf",
-        "\udb80\udce0"
-      ],
-      "tooltip-format": "Brightness: {percent}%"
-    },
-    "network": {
-      "tooltip": true,
-      "tooltip-format": "Network: <b>{essid}</b>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
-      "format-linked": "{icon}",
-      "format-wifi": "{icon}",
-      "on-click": "nmgui",
-      "format-ethernet": "{icon}",
-      "format-disconnected": "{icon}",
-      "interval": 2,
-      "format-icons": [
-        "\udb82\udd2f",
-        "\udb82\udd1f",
-        "\udb82\udd22",
-        "\udb82\udd25",
-        "\udb82\udd28"
-      ]
     },
     "tray": {
       "icon-size": 13,
       "spacing": 10
     },
-    "wlr/taskbar": {
+    "backlight": {
       "format": "{icon}",
-      "icon-size": 16,
-      "icon-theme": "Papirus",
-      "tooltip-format": "{title}",
-      "on-click": "activate",
-      "on-click-middle": "close",
-      "on-click-right": "minimize",
-      "all-outputs": false,
-      "active-first": false
+      "format-icons": [
+        "\udb80\udcde",
+        "\udb80\udcdf",
+        "\udb80\udce0"
+      ],
+      "tooltip-format": "Brightness: {percent}%"
     }
   }
 ]

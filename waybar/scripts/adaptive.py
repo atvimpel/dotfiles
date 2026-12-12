@@ -8,6 +8,7 @@ import html
 import re
 from dataclasses import dataclass, field
 from typing import Optional
+from datetime import datetime
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "waybar"))
 import waybar_tooltip as wt
@@ -15,7 +16,7 @@ import waybar_tooltip as wt
 # ── Display ────────────────────────────────────────────────
 BAR_WIDTH_COMPACT   = 10         # island bar, in block cells (heavier line)
 BADGE_CELLS         = 4          # badge tooltip bar
-BAR_FONT            = "Zalando Sans"
+BAR_FONT            = "Google Sans Flex"
 BAR_DIM_ALPHA       = "25%"      # empty part of the bar
 DND_ALPHA           = "55%"      # bar/number alpha while do-not-disturb is shown
 NUM_GAP             = "   "      # space between bar and numbers
@@ -25,8 +26,8 @@ IDLE_BADGE_TEXT     = "\u00a0"   # badge text when nothing is active
 # island keys: {icon} {bar} {gap} {value}   ({gap} is NUM_GAP, empty if bar or value is empty)
 # badge  keys: {icon} {value} {more}        ({more} is the overflow marker)
 # a bad template (unknown key etc.) silently falls back to the default
-ISLAND_LAYOUT       = "{value} {icon} {bar}"
-BADGE_LAYOUT        = "{value}  {icon}{more}"
+ISLAND_LAYOUT       = "{icon} {value}"
+BADGE_LAYOUT        = "{icon} {value}{more}"
 
 # ── Island priority (first active entry wins) ─────────────
 # Single source of truth for what the island shows. An entry left out of the
@@ -57,6 +58,8 @@ IDLE_ALPHA          = None       # e.g. "70%" to dim the whole island when idle
 BADGE_SHOW_OVERFLOW  = True      # dim "+N" when other states are also active
 BADGE_OVERFLOW_FMT   = "+{n}"
 BADGE_OVERFLOW_GAP   = " "
+BADGE_IDLE_TIME      = True
+BADGE_IDLE_TIME_FMT  = "%H:%M · %a %d"
 BADGE_OVERFLOW_ALPHA = "45%"
 BADGE_TT_LIST_OTHERS = True      # "also: ..." line in the badge tooltip
 
@@ -1488,7 +1491,11 @@ def render_badge(s: State):
     scored.sort(key=lambda item: -item[0])
 
     if not scored:
-        return badge_text(IDLE_BADGE_TEXT, ""), "idle", ""
+        if not BADGE_IDLE_TIME:
+            return badge_text(IDLE_BADGE_TEXT, ""), "idle", ""
+        now = datetime.now().strftime(BADGE_IDLE_TIME_FMT)
+        tip = tt_battery(s.stat, s.cap, "", s.time_str, s.uptime_str, s.metered, BADGE_CELLS)
+        return badge_text("", now), "idle", tip
 
     _, name, icon, num_fn, tip = scored[0]
     others = scored[1:]

@@ -1,11 +1,17 @@
 @import "colors.css";
 
+/* matches config-blocks.rasi: transparent frame, surface_container blocks,
+   1px surface borders, 2px gaps, 4px inner / 14px outer corners */
+
 * {
-    font-family: "Zalando Sans", "Monaspace Neon Var";
-    font-size: 13px;
+    font-family: "Google Sans Flex", "Paper Mono";
+    font-size: 10pt;
+    font-weight: 700;
     outline: none;
-    border-radius: 0px;
-    -gtk-outline-radius: 0;
+}
+
+window#osd {
+    margin: 1030px 0 0 1820px;
 }
 
 *:focus,
@@ -14,427 +20,325 @@ button:focus {
     box-shadow: none;
 }
 
-/* ── Nuclear border-radius reset ─────────────────────────── */
+/* ---------------- transparent frames ---------------- */
 
-scrollbar,
-scrollbar slider,
-scrollbar button,
-scrollbar trough,
-switch,
-switch slider,
-switch:checked,
-switch:focus,
-entry,
-text,
-textview,
-textview text,
-tooltip,
-tooltip box,
-popover,
-popover contents,
-popover > contents,
-progressbar,
-progressbar trough,
-progressbar progress,
-levelbar,
-levelbar trough,
-levelbar block,
-levelbar block.filled,
-checkbutton check,
-radiobutton radio,
-menubutton,
-dropdown,
-combobox,
-combobox button,
-spinbutton,
-spinbutton entry,
-frame,
-frame > border,
-list,
-listrow,
-row {
-    border-radius: 0;
-    -gtk-outline-radius: 0;
+.blank-window,
+.floating-notifications,
+.notification-row,
+.notification-background,
+.notification-group,
+.widgets > .widget-notifications,
+.widgets > .widget-mpris,
+.widgets > .widget-buttons-grid {
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
-
-/* ── OSD popup window position ────────────────────────────── */
-
-window#osd {
-    margin: 1030px 0 0 1820px;
-}
-
-/* ── Control center chrome: rofi panel frame ──────────────── */
 
 .control-center {
     background: transparent;
+    border: none;
+    box-shadow: none;
     margin: 0;
     padding: 0;
-    min-width: 360px;
 }
 
-/* ── Shared panel blocks: same frame as the rofi panel ────── */
+.widgets > .widget {
+    margin: 1px 0;
+}
+
+/* ---------------- shared block ---------------- */
 
 .widget-title,
-.widget-mpris,
+.widget-mpris-player,
 .widget-backlight,
 .widget-volume,
 .widget-dnd,
-.widget-buttons-grid {
+.widget-buttons-grid button,
+.notification {
     background: @surface_container;
-    border: 1px solid @outline_variant;
-    box-shadow: 4px 4px 0 0 @surface_container_highest;
-    margin: 6px 6px 0 6px;
-    padding: 10px 14px;
-}
-
-.widget-buttons-grid {
-    padding: 10px;
-}
-
-.widget-buttons-grid > flowbox {
-    background: transparent;
-}
-
-.widget-buttons-grid > flowbox > flowboxchild {
-    padding: 3px;
-    outline: none;
-}
-
-.widget-buttons-grid.top > flowbox > flowboxchild > button {
-    padding: 0 14px;
-    min-width: 80px;
-}
-
-.widget-buttons-grid.compact > flowbox > flowboxchild > button {
-    min-width: 46px;
-}
-
-.widget-buttons-grid.top > flowbox > flowboxchild > button label {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}
-
-/* ── Section labels ───────────────────────────────────────── */
-
-.widget-label {
-    background: transparent;
-    padding: 0 0 6px 0;
-    margin: 0;
-    border: none;
+    color: @on_surface_variant;
+    border: 1px solid @surface;
+    border-radius: 4px;
     box-shadow: none;
 }
 
-.widget-label > label,
-.widget-label.display_label > label,
-.widget-label.sound_label > label {
-    color: @on_surface_variant;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
+/* ---------------- title: split pill like the search bar ---- */
+
+.widgets > .widget-title {
+    background: transparent;
+    border: none;
+    margin: 4px 0 1px;
+    padding: 0;
 }
 
-/* ── Title bar ────────────────────────────────────────────── */
-
 .widget-title > label {
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.2px;
+    background: @surface_container;
     color: @on_surface;
+    border: 1px solid @surface;
+    border-radius: 14px 4px 4px 14px;
+    padding: 6px 12px;
+    margin-right: 2px;
+    font-weight: 900;
 }
 
 .widget-title > button {
-    background: @surface_container_high;
-    border: 1px solid @outline_variant;
-    color: @on_surface;
-    padding: 4px 10px;
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 2px 2px 0 0 @surface_container_highest;
-    transition: background-color 80ms linear, box-shadow 80ms linear;
+    background: @surface_container;
+    color: @on_surface_variant;
+    border: 1px solid @surface;
+    border-radius: 4px 14px 14px 4px;
+    padding: 6px 12px;
 }
 
 .widget-title > button:hover {
-    background: @primary_container;
-    color: @on_primary_container;
-    border-color: @primary;
-    box-shadow: none;
-}
-
-/* ── Sliders (backlight / volume) ─────────────────────────── */
-
-.widget-volume label,
-.widget-backlight label {
-    font-size: 13px;
-    color: @on_surface;
-    margin-left: 8px;
-    min-width: 22px;
-}
-
-scale trough {
-    background-color: @surface_container_high;
-    border: none;
-    box-shadow: none;
-    min-height: 8px;
-}
-
-scale highlight {
-    background-color: @primary;
-    box-shadow: none;
-}
-
-scale slider {
-    background-color: @on_surface;
-    margin: -7px 0;
-    border: 1px solid @outline_variant;
-    box-shadow: 2px 2px 0 0 @surface_container_highest;
-    min-width: 14px;
-    min-height: 14px;
-}
-
-/* ── DND toggle ───────────────────────────────────────────── */
-
-.widget-dnd {
-    color: @on_surface;
-}
-
-.widget-dnd > label {
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.6px;
-    color: @on_surface;
-}
-
-.widget-dnd > switch {
-    background: @surface_container_high;
-    min-width: 48px;
-    min-height: 22px;
-    border: 1px solid @outline_variant;
-}
-
-.widget-dnd > switch:checked {
-    background: @primary;
-    border-color: @primary;
-}
-
-.widget-dnd > switch slider {
-    min-width: 22px;
-    min-height: 22px;
-    background: @on_primary;
-    border: none;
-    box-shadow: none;
-}
-
-/* ── Button grids ─────────────────────────────────────────── */
-
-.widget-buttons-grid > flowbox > flowboxchild > button {
-    background: @surface_container_high;
-    color: @on_surface;
-    border: 1px solid @outline_variant;
-    min-height: 46px;
-    box-shadow: 2px 2px 0 0 @surface_container_highest;
-    transition: box-shadow 80ms linear,
-                background-color 80ms linear,
-                color 80ms linear;
-}
-
-.widget-buttons-grid > flowbox > flowboxchild > button:hover {
-    background: @primary_container;
-    color: @on_primary_container;
-    border-color: @primary;
-    box-shadow: none;
-}
-
-.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
     background: @primary;
     color: @on_primary;
-    border-color: @primary;
-    box-shadow: none;
+    border-radius: 14px;
 }
 
-/* ── MPRIS — Now Playing ──────────────────────────────────── */
-
-.widget-mpris {
-    padding: 10px;
-}
+/* ---------------- now playing ---------------- */
 
 .widget-mpris-player {
-    background: transparent;
-    border: none;
-    padding: 0;
+    border-radius: 14px;
+    padding: 6px;
     margin: 0;
-    box-shadow: none;
 }
 
 .widget-mpris-album-art {
-    min-width: 44px;
-    min-height: 44px;
-    max-width: 44px;
-    max-height: 44px;
+    border-radius: 10px;
+    -gtk-icon-size: 40px;
     background: @surface_container_high;
-    border: 1px solid @outline_variant;
-    box-shadow: 2px 2px 0 0 @surface_container_highest;
 }
 
 .widget-mpris-title {
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.2px;
+    font-weight: 900;
     color: @on_surface;
 }
 
 .widget-mpris-subtitle {
-    font-size: 13px;
-    letter-spacing: 0.2px;
+    font-size: 9pt;
     color: @on_surface_variant;
 }
 
 .widget-mpris-player button {
     background: transparent;
     border: none;
+    border-radius: 14px;
     color: @on_surface_variant;
-    padding: 6px 8px;
-    transition: background-color 80ms linear, color 80ms linear;
+    padding: 2px 6px;
 }
 
 .widget-mpris-player button:hover {
-    background: @primary_container;
-    color: @on_primary_container;
+    background: @primary;
+    color: @on_primary;
 }
 
-/* ── Notification list ────────────────────────────────────── */
+/* ---------------- sliders: one grouped pair ---------------- */
 
-.notification-group {
-    background: @surface_container;
-    border: 1px solid @outline_variant;
-    box-shadow: 4px 4px 0 0 @surface_container_highest;
-    margin: 6px 6px 0 6px;
-    padding: 0;
+.widgets > .widget-backlight {
+    border-radius: 14px 14px 4px 4px;
+    padding: 4px 10px;
 }
 
-.notification-group > box {
-    background: transparent;
-    padding: 0;
+.widgets > .widget-volume {
+    border-radius: 4px 4px 14px 14px;
+    padding: 4px 10px;
+}
+
+.widget-volume label,
+.widget-backlight label {
+    font-size: 14px;
+    color: @on_surface;
+    min-width: 18px;
+}
+
+scale trough {
+    background: @surface_container_high;
+    border: none;
+    border-radius: 14px;
+    min-height: 20px;
     margin: 0;
-    spacing: 0;
+    box-shadow: none;
+}
+
+scale highlight {
+    background: @primary;
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+scale slider {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+}
+
+/* ---------------- do not disturb ---------------- */
+
+.widgets > .widget-dnd {
+    border-radius: 14px;
+    padding: 6px 12px;
+}
+
+.widget-dnd > label {
+    font-weight: 900;
+}
+
+.widget-dnd > switch {
+    background: @surface_container_high;
+    border: none;
+    border-radius: 14px;
+    min-width: 40px;
+    min-height: 20px;
+}
+
+.widget-dnd > switch:checked {
+    background: @primary;
+}
+
+.widget-dnd > switch slider {
+    background: @on_surface_variant;
+    border: none;
+    border-radius: 14px;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+.widget-dnd > switch:checked slider {
+    background: @on_primary;
+}
+
+/* ---------------- quick tiles ---------------- */
+
+.widgets > .widget-buttons-grid {
+    margin: 1px 0;
+    padding: 0;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild {
+    padding: 1px;
+}
+
+.widget-buttons-grid button {
+    min-height: 36px;
+    transition: background-color 150ms linear, color 150ms linear;
+}
+
+.widget-buttons-grid.top button {
+    padding: 0 10px;
+    font-weight: 900;
+}
+
+.widget-buttons-grid.compact button {
+    min-width: 40px;
+    font-size: 14px;
+}
+
+/* outer corners: 2x2 top grid */
+.widget-buttons-grid.top flowboxchild:nth-child(1) > button { border-top-left-radius: 14px; }
+.widget-buttons-grid.top flowboxchild:nth-child(2) > button { border-top-right-radius: 14px; }
+.widget-buttons-grid.top flowboxchild:nth-child(3) > button { border-bottom-left-radius: 14px; }
+.widget-buttons-grid.top flowboxchild:nth-child(4) > button { border-bottom-right-radius: 14px; }
+
+/* outer corners: single compact row */
+.widget-buttons-grid.compact flowboxchild:first-child > button { border-radius: 14px 4px 4px 14px; }
+.widget-buttons-grid.compact flowboxchild:last-child > button { border-radius: 4px 14px 14px 4px; }
+
+/* hover and on: full primary pill, like the selected rofi row */
+.widget-buttons-grid flowbox > flowboxchild > button:hover,
+.widget-buttons-grid flowbox > flowboxchild > button.toggle:checked {
+    background: @primary;
+    color: @on_primary;
+    border-radius: 14px;
+}
+
+/* ---------------- notifications ---------------- */
+
+.notification-row {
+    margin: 0;
+    padding: 1px 0;
+}
+
+.notification-background {
+    margin: 0;
+    padding: 0;
 }
 
 .notification {
-    background: @surface;
-    padding: 10px 12px;
+    padding: 6px 10px;
     margin: 0;
-    border-bottom: 1px solid @outline_variant;
-    border-left: 2px solid transparent;
-    box-shadow: none;
-    transition: border-left-color 120ms linear,
-                background-color 120ms linear;
-}
-
-.notification:last-child {
-    border-bottom: none;
 }
 
 .notification:hover {
     background: @surface_container_high;
-    border-left-color: @primary;
+    border-radius: 14px;
 }
 
-.notification-summary {
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.2px;
-    color: @on_surface;
-}
-
-.notification-body {
-    font-size: 13px;
-    color: @on_surface_variant;
-    margin-top: 2px;
-    line-height: 1.45;
-}
-
-.notification-time {
-    font-size: 13px;
-    font-weight: 500;
-    color: @outline;
-}
-
-.notification-action {
-    background: @surface_container_high;
-    border: 1px solid @outline_variant;
-    color: @on_surface;
-    padding: 4px 12px;
-    margin: 4px 3px 0;
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 2px 2px 0 0 @surface_container_highest;
-    transition: background-color 80ms linear,
-                color 80ms linear,
-                box-shadow 80ms linear;
-}
-
-.notification-action:hover {
-    background: @primary_container;
-    color: @on_primary_container;
-    border-color: @primary;
-    box-shadow: none;
-}
-
-.close-button {
-    background: transparent;
-    border: none;
-    color: @on_surface_variant;
-    min-width: 22px;
-    min-height: 22px;
-    font-size: 13px;
-    transition: background-color 80ms linear, color 80ms linear;
-}
-
-.close-button:hover {
+.notification.critical {
     background: @error_container;
     color: @on_error_container;
 }
 
-/* ── Popup notifications ──────────────────────────────────── */
-
-.notification-popup {
-    background: @surface_container;
-    margin-top: 8px;
-    padding: 12px 14px;
-    border: 1px solid @outline_variant;
-    border-left: 2px solid @primary;
-    box-shadow: 4px 4px 0 0 @surface_container_highest;
+.notification-default-action {
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
-.notification-popup .notification-icon {
-    min-width: 28px;
-    min-height: 28px;
-    max-width: 28px;
-    max-height: 28px;
-    margin-right: 10px;
+.notification-group-headers,
+.notification-group-buttons {
+    color: @on_surface;
+    font-weight: 900;
 }
 
-.notification-popup image {
-    min-width: 28px;
-    min-height: 28px;
-    -gtk-icon-size: 28px;
+.notification-content image {
+    -gtk-icon-size: 26px;
+    border-radius: 4px;
+    margin-right: 8px;
 }
 
-.notification-popup .notification-summary {
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.2px;
+.summary {
+    font-weight: 900;
     color: @on_surface;
 }
 
-.notification-popup .notification-body {
-    font-size: 13px;
+.body {
+    font-size: 9pt;
     color: @on_surface_variant;
-    margin-top: 2px;
-    line-height: 1.45;
 }
 
-.notifications .placeholder {
-    display: none;
+.time {
+    font-size: 8pt;
+    color: @outline;
+}
+
+.notification-action > button {
+    background: @surface_container_high;
+    color: @on_surface_variant;
+    border: 1px solid @surface;
+    border-radius: 4px;
+    padding: 3px 10px;
+}
+
+.notification-action > button:hover {
+    background: @primary;
+    color: @on_primary;
+    border-radius: 14px;
+}
+
+.close-button {
+    background: @surface_container_high;
+    color: @on_surface_variant;
+    border: none;
+    border-radius: 14px;
+    min-width: 20px;
+    min-height: 20px;
+}
+
+.close-button:hover {
+    background: @error;
+    color: @on_error;
 }

@@ -9,7 +9,7 @@
     "control-center-margin-right": 14,
     "control-center-margin-left": 14,
     "control-center-width": 200,
-    "control-center-height": 1000,
+    "control-center-height": 700,
     "fit-to-screen": false,
     "layer-shell-cover-screen": true,
     "layer-shell": true,
@@ -82,7 +82,7 @@
             ]
         },
         "buttons-grid#compact": {
-            "buttons-per-row": 5,
+            "buttons-per-row": 4,
             "actions": [
                 {
                     "label": "󰪓",
@@ -109,12 +109,6 @@
                     "type": "normal",
                     "active": false,
                     "command": "bash ~/.config/rofi/scripts/omniscreenshot"
-                },
-                {
-                    "label": "󰌾",
-                    "type": "normal",
-                    "active": false,
-                    "command": "hyprlock"
                 }
             ]
         },

@@ -5,7 +5,7 @@
 window {
     background: @surface_container;
     border: 1.5px solid @outline_variant;
-    border-radius: 0;
+    border-radius: 12;
     box-shadow: 4px 4px 0 0 @surface_container_highest;
     margin: 0;
     padding: 2px 6px;
@@ -19,7 +19,7 @@ window {
     background: transparent;
     color: @on_surface;
     opacity: 0.75;
-    border-radius: 0;
+    border-radius: 12;
     font-weight: 700;
     font-size: 12px;
     letter-spacing: 0.4px;
@@ -38,7 +38,7 @@ window {
 /* Progress bar trough */
 progressbar trough {
     background-color: @surface_container_high;
-    border-radius: 0;
+    border-radius: 12;
     min-height: 8px;
     border: 1.5px solid @outline_variant;
     box-shadow: none;
@@ -48,7 +48,7 @@ progressbar trough {
 /* Progress bar fill */
 progressbar progress {
     background-color: @primary;
-    border-radius: 0;
+    border-radius: 12;
     min-height: 8px;
     box-shadow: none;
     margin: 2px 0;

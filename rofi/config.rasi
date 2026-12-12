@@ -1,170 +1,153 @@
+/* config-blocks.rasi: rofi theme matching the waybar style.css */
 @import "colors.rasi"
 
 configuration {
-    font:                   "Zalando Sans 10";
     show-icons:             true;
     icon-theme:             "Papirus-Dark";
     drun-display-format:    "{name}";
+    drun-match-fields:      "name,generic,exec,categories,keywords";
+    display-drun:           "✦";
     hover-select:           true;
     me-select-entry:        "MouseSecondary";
     me-accept-entry:        "MousePrimary";
-    drun-match-fields:      "name,generic,exec,categories,keywords";
-    display-drun:           "✦";
 }
 
 * {
-    text-color:             @on-surface;
     background-color:       transparent;
-    font:                   "Zalando Sans 10";
+    text-color:             @on-surface;
+    font:                   "Google Sans Flex Bold 10";
 }
 
-/* ── Floating panel: shared frame with config-horiz ─────── */
+/* ── Transparent frame, like window#waybar ───────────────── */
 window {
-    background-color:       @surface-container;
-    border:                 1.5px;
-    border-color:           @outline-variant;
-    border-radius:          0;
+    transparency:           "real";
+    background-color:       transparent;
+    border:                 0;
     width:                  15%;
     location:               southwest;
     anchor:                 southwest;
-    y-offset:               10px;
     x-offset:               10px;
-    shadow:                 true;
-    shadow-radius:          0;
-    shadow-offset:          4px 4px;
-    shadow-color:           @surface-container-highest;
+    y-offset:               -10px;
     children:               [ mainbox ];
 }
 
 mainbox {
     orientation:            vertical;
-    background-color:       transparent;
-    padding:                6px;
     spacing:                6px;
-    children:               [ inputbar, listview, message ];
+    children:               [ listview, message, inputbar ];
 }
 
-/* ── Search bar: shared with config-horiz ───────────────── */
+/* ── Search: split pill, like the adaptive pair ──────────── */
 inputbar {
-    background-color:       @surface-container-high;
-    border:                 1.5px;
-    border-color:           @outline-variant;
-    text-color:             @on-surface;
-    border-radius:          0;
-    padding:                5px 10px;
-    margin:                 0;
-    spacing:                8px;
+    spacing:                2px;
     children:               [ prompt, entry ];
 }
 
 prompt {
-    text-color:             @primary;
-    font:                   "Zalando Sans Bold 10";
     expand:                 false;
+    background-color:       @surface-container;
+    text-color:             @on-surface;
+    font:                   "Monaspace Krypton Var Heavy 12";
+    border:                 1px;
+    border-color:           @surface;
+    border-radius:          14px 4px 4px 14px;
+    padding:                6px 12px;
     vertical-align:         0.5;
 }
 
 entry {
+    background-color:       @surface-container;
     text-color:             @on-surface;
-    font:                   "Adwaita Sans Black 16";
     placeholder:            "Search apps...";
     placeholder-color:      @on-surface-variant;
     cursor-color:           @primary;
+    font:                   "Google Sans Flex Heavy 14";
+    border:                 1px;
+    border-color:           @surface;
+    border-radius:          4px 14px 14px 4px;
+    padding:                6px 12px;
     vertical-align:         0.5;
 }
 
-/* ── App list: transparent so it sits on the panel ──────── */
+/* ── List: separate blocks with tight gaps ───────────────── */
 listview {
-    layout:                 vertical;
-    background-color:       transparent;
-    border:                 0;
-    border-radius:          0;
-    padding:                0;
-    margin:                 0;
-    spacing:                1px;
-    cycle:                  true;
-    dynamic:                true;
-    scrollbar:              true;
     lines:                  10;
     columns:                1;
+    spacing:                2px;
+    dynamic:                true;
+    fixed-height:           false;
+    cycle:                  true;
+    scrollbar:              false;
+    reverse:                false;
 }
 
-scrollbar {
-    width:                  3px;
-    handle-width:           3px;
-    handle-color:           @outline-variant;
-    background-color:       transparent;
-    border:                 0;
-    border-radius:          0;
-    padding:                0;
-    margin:                 0 0 0 8px;
-}
-
-/* ── Rows: shared with config-horiz ─────────────────────── */
 element {
-    background-color:       transparent;
-    text-color:             @on-surface-variant;
-    border:                 0 0 0 2px;
-    border-color:           transparent;
-    border-radius:          0;
-    padding:                5px 10px;
-    spacing:                10px;
     orientation:            horizontal;
+    spacing:                10px;
+    padding:                5px 10px;
+    border:                 1px;
+    border-color:           @surface;
+    border-radius:          4px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:       @surface-container;
+    text-color:             @on-surface-variant;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:       @surface-container;
+    text-color:             @primary;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:       @error-container;
+    text-color:             @on-error-container;
+}
+
+/* selected: the active workspace block, full pill */
+element selected.normal,
+element selected.active {
+    background-color:       @primary;
+    text-color:             @on-primary;
+    border-radius:          14px;
+}
+
+element selected.urgent {
+    background-color:       @error;
+    text-color:             @on-error;
+    border-radius:          14px;
 }
 
 element-icon {
-    size:                   22px;
+    size:                   20px;
+    background-color:       transparent;
     vertical-align:         0.5;
 }
 
 element-text {
+    background-color:       transparent;
     text-color:             inherit;
-    font:                   "Zalando Sans 10";
+    font:                   "Google Sans Flex Bold 10";
     vertical-align:         0.5;
 }
 
-/* selected: primary-container fill with a primary accent edge */
-element selected {
-    background-color:       @primary-container;
-    text-color:             @on-primary-container;
-    border-color:           @primary;
-    font:                   "Zalando Sans Bold 10";
+element-text selected {
+    font:                   "Google Sans Flex Heavy 10";
 }
 
-element selected element-text {
-    font:                   "Zalando Sans Bold 10";
-}
-
-element normal active {
-    text-color:             @primary;
-}
-
-element selected active {
-    text-color:             @on-primary-container;
-}
-
-element urgent element-text {
-    font:                   "Zalando Sans Bold 10";
-}
-
-element selected urgent element-text {
-    font:                   "Zalando Sans Bold 10";
-}
-
-/* ── Hint footer (-mesg) ────────────────────────────────── */
+/* ── Message: like the waybar tooltip ────────────────────── */
 message {
-    background-color:       transparent;
-    border:                 1.5px 0 0 0;
-    border-color:           @outline-variant;
-    padding:                6px 10px 0 10px;
-    margin:                 0;
+    background-color:       @surface;
+    border-radius:          12px;
+    width:                  15%;
+    padding:                6px 10px;
 }
 
 textbox {
-    text-color:             @on-surface-variant;
-    background-color:       transparent;
-    font:                   "Zalando Sans 10";
-    vertical-align:         0.5;
-    padding:                0;
-    margin:                 0;
+    text-color:             @on-surface;
+    font:                   "Google Sans Flex 9";
 }

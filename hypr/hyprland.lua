@@ -67,7 +67,7 @@ hl.config({
 	decoration = {
 		active_opacity = 1,
 		inactive_opacity = 1,
-		rounding = 0,
+		rounding = 12,
 		rounding_power = 2,
 
 		blur = {
@@ -144,7 +144,7 @@ hl.config({
 		animate_manual_resizes = true,
 		animate_mouse_windowdragging = true,
 		disable_hyprland_logo = true,
-		font_family = "Zalando Sans",
+		font_family = "Google Sans Flex",
 	},
 
 	xwayland = {

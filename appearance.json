@@ -4,7 +4,7 @@
 
   "typography": {
     "sans": {
-      "family": "Zalando Sans",
+      "family": "Google Sans Flex",
       "size_ui": 10,
       "size_body": 13,
       "size_sm": 12,
@@ -12,7 +12,7 @@
       "size_2xs": 10
     },
     "mono": {
-      "family": "Monaspace Neon Var",
+      "family": "Google Sans Code",
       "size_base": 10,
       "size_sm": 12,
       "size_xs": 11
@@ -45,7 +45,7 @@
   },
 
   "shape": {
-    "corner_radius": 0
+    "corner_radius": 12
   },
 
   "border": {
