@@ -1,9 +1,9 @@
 {
     "$schema": "/etc/xdg/swaync/configSchema.json",
     "positionX": "right",
-    "positionY": "bottom",
+    "positionY": "top",
     "control-center-positionX": "right",
-    "control-center-positionY": "bottom",
+    "control-center-positionY": "top",
     "control-center-margin-top": 14,
     "control-center-margin-bottom": 14,
     "control-center-margin-right": 14,

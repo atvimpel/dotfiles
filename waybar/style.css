@@ -40,7 +40,7 @@ window#waybar.empty .modules-center {
     padding: 0px 6px;
     font-weight: 700;
     border: 1px solid @surface;
-    font-size: 12.5px;
+    font-size: 11px;
     min-height: 0px;
     transition:
         background-color 0.15s linear,

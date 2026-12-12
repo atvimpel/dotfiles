@@ -24,10 +24,10 @@ window {
     background-color:       transparent;
     border:                 0;
     width:                  15%;
-    location:               southwest;
-    anchor:                 southwest;
-    x-offset:               10px;
-    y-offset:               -10px;
+    location:               north;
+    anchor:                 north;
+    x-offset:               0px;
+    y-offset:               10px;
     children:               [ mainbox ];
 }
 
@@ -48,8 +48,6 @@ prompt {
     background-color:       @surface-container;
     text-color:             @on-surface;
     font:                   "Monaspace Krypton Var Heavy 12";
-    border:                 1px;
-    border-color:           @surface;
     border-radius:          14px 4px 4px 14px;
     padding:                6px 12px;
     vertical-align:         0.5;
@@ -62,8 +60,6 @@ entry {
     placeholder-color:      @on-surface-variant;
     cursor-color:           @primary;
     font:                   "Google Sans Flex Heavy 14";
-    border:                 1px;
-    border-color:           @surface;
     border-radius:          4px 14px 14px 4px;
     padding:                6px 12px;
     vertical-align:         0.5;
@@ -85,8 +81,6 @@ element {
     orientation:            horizontal;
     spacing:                10px;
     padding:                5px 10px;
-    border:                 1px;
-    border-color:           @surface;
     border-radius:          4px;
 }
 
