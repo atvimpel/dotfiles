@@ -15,36 +15,22 @@ cachy + hyprland, themed with matugen
 
 | area | stack |
 |---|---|
-| compositor | hyprland 0.57, dynamic-cursors plugins |
-| bar | waybar, two layouts |
-| launcher | rofi (omniapps / omniscreenshot) |
+| compositor | hyprland 0.57.2, dynamic-cursors plugins |
+| bar | waybar |
+| launcher | rofi |
 | notifications / OSD | swaync + swayosd |
 | lock | hyprlock |
-| wallpaper | awww |
+| wallpaper | awww + waypaper |
 | theming | **matugen**, one wallpaper generates every color |
-| editor | lazyvim with matugen colorscheme |
+| editor | nvim with matugen colorscheme |
 | terminal | kitty (matugen theme) |
 | shell | zsh |
 | system | btop, cava, vkbasalt, gtk3/4 + qt5ct/6ct |
 
 ## pipeline
 
-two inputs drive everything:
-
-- `appearance.json` — fonts, corner radius, border widths, spacing, motion
-- a wallpaper → `matugen image <wallpaper>`
-
-Then:
-
-```sh
-matugen image ~/wallpapers/foo.png   # regenerates all colors
-node build.js                          # merges colors + appearance.json into every config
-```
-
 matugen templates write to waybar/swaync/swayosd/rofi/kitty/gtk/hypr/nvim
-(`matugen/templates/`), `build.js` appends edits the tokens (fonts, radius,
-spacing) on top. change the wallpaper or edit `appearance.json` → one command →
-whole desktop re-themes
+(`matugen/templates/`), change the wallpaper → whole desktop re-themes
 
 ## installing
 
@@ -70,7 +56,6 @@ linking, and is safe to re-run
 | `SUPER + SHIFT + WASD` | move focus |
 | `SUPER + 1-9` | switch workspace |
 | `SUPER + SHIFT + 1-9` | move window to workspace |
-
 | `SUPER + D` | app launcher (omniapps) |
 | `SUPER + K` | **keybind cheatsheet** (omnicheatsheet — grouped, Alt+C copies a line) |
 | `SUPER + M` | window move/resize submap |
@@ -81,7 +66,7 @@ linking, and is safe to re-run
 | `CTRL + Print` | region → clipboard |
 | `SUPER + SHIFT + P` | colour picker → clipboard |
 
-the full list is generated live from `hypr/keybindings.lua` via `SUPER + K`
+the full list is generated live from `hypr/keybindings.lua`
 
 ## layout
 
