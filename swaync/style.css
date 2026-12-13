@@ -20,6 +20,14 @@ button:focus {
     box-shadow: none;
 }
 
+#control-center-window scrolledwindow viewport box box stack > box > image {
+    opacity: 0;
+}
+
+#control-center-window scrolledwindow viewport box box stack > box > label {
+    opacity: 0;
+}
+
 /* ---------------- transparent frames ---------------- */
 
 .blank-window,

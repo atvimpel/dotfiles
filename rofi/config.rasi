@@ -1,4 +1,3 @@
-/* config-blocks.rasi: rofi theme matching the waybar style.css */
 @import "colors.rasi"
 
 configuration {
@@ -15,19 +14,18 @@ configuration {
 * {
     background-color:       transparent;
     text-color:             @on-surface;
-    font:                   "Google Sans Flex Bold 10";
+    font:                   "Google Sans Flex 10";
 }
 
-/* ── Transparent frame, like window#waybar ───────────────── */
 window {
     transparency:           "real";
     background-color:       transparent;
     border:                 0;
     width:                  15%;
-    location:               north;
-    anchor:                 north;
+    location:               south;
+    anchor:                 south;
     x-offset:               0px;
-    y-offset:               10px;
+    y-offset:               -10px;
     children:               [ mainbox ];
 }
 
@@ -37,7 +35,6 @@ mainbox {
     children:               [ listview, message, inputbar ];
 }
 
-/* ── Search: split pill, like the adaptive pair ──────────── */
 inputbar {
     spacing:                2px;
     children:               [ prompt, entry ];
@@ -65,7 +62,6 @@ entry {
     vertical-align:         0.5;
 }
 
-/* ── List: separate blocks with tight gaps ───────────────── */
 listview {
     lines:                  10;
     columns:                1;
@@ -102,7 +98,6 @@ element alternate.urgent {
     text-color:             @on-error-container;
 }
 
-/* selected: the active workspace block, full pill */
 element selected.normal,
 element selected.active {
     background-color:       @primary;
@@ -125,7 +120,7 @@ element-icon {
 element-text {
     background-color:       transparent;
     text-color:             inherit;
-    font:                   "Google Sans Flex Bold 10";
+    font:                   "Google Sans Flex 10";
     vertical-align:         0.5;
 }
 
@@ -133,7 +128,6 @@ element-text selected {
     font:                   "Google Sans Flex Heavy 10";
 }
 
-/* ── Message: like the waybar tooltip ────────────────────── */
 message {
     background-color:       @surface;
     border-radius:          12px;

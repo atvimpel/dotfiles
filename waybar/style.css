@@ -14,15 +14,13 @@ window#waybar {
     color: @on_surface;
 }
 
-window#waybar.empty .modules-center {
-    opacity: 0;
-}
 
 /* ── Base block ──────────────────────────────────────────── */
 #custom-adaptive,
 #custom-cava,
 #custom-adaptive-extra,
 #custom-clock,
+#window,
 #custom-mood,
 #custom-pitwall,
 #custom-space,
@@ -87,9 +85,13 @@ window#waybar.empty .modules-center {
         border-color     0.1s linear
 }
 
-#custom-adaptive-extra {
+#window {
   border-top-left-radius: 14px;
   border-bottom-left-radius: 14px;
+  margin: 0 1 0 0px;
+}
+
+#custom-adaptive-extra {
   margin: 0 1 0 0px;
 }
 
@@ -232,16 +234,6 @@ window#waybar.empty .modules-center {
 }
 
 #backlight {
-  border-top-right-radius: 14px;
-  border-bottom-right-radius: 14px;
-}
-
-#group-system > *:first-child {
-  border-top-left-radius: 14px;
-  border-bottom-left-radius: 14px;
-}
-
-#group-system > *:last-child {
   border-top-right-radius: 14px;
   border-bottom-right-radius: 14px;
 }

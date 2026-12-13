@@ -84,13 +84,13 @@ hl.config({
 		dim_special = 0.2,
 
 		shadow = {
-			enabled = false,
-			color = colors.primary,
-			color_inactive = colors.outline_variant,
-			offset = { -5, 2 },
-			range = 0,
-			render_power = 1,
-			scale = 1,
+			enabled = true,
+			color = "0xcc000000",
+			color_inactive = "0x55000000",
+			offset = { 0, 10 },
+			range = 100,
+			render_power = 4,
+			scale = 0.98,
 		},
 	},
 
@@ -104,9 +104,9 @@ hl.config({
 	},
 
 	general = {
-		border_size = 2,.5,
+		border_size = 2,
 		gaps_in = 5,
-		gaps_out = 6,
+		gaps_out = 12,
 		resize_on_border = false,
 		col = {
 			active_border = colors.primary,

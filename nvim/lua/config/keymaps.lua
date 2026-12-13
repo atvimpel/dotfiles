@@ -26,3 +26,7 @@ map("n", "<C-l>", "<C-w>l", opts)
 map("n", "<A-j>", ":m .+1<cr>==", { desc = "move line down" })
 map("n", "<A-k>", ":m .-2<cr>==", { desc = "move line up" })
 map("i", "jk", "<esc>", { desc = "escape" })
+
+-- custom keybindings
+map("i", "<C-BS>", "<C-W>", { desc = "delete word" })
+map({"i", "n"}, "<C-s>", "<cmd>w<cr>", { desc = "save" })

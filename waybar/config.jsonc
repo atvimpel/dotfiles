@@ -50,9 +50,14 @@
     "group/adaptive": {
       "orientation": "horizontal",
       "modules": [
+      "hyprland/window",
       "custom/adaptive-extra",      
       "custom/adaptive"
       ]
+    },
+    "hyprland/window": {
+      "format": "↘ {title}",
+      "fallback": "Home"
     },
     "wlr/taskbar": {
       "format": "{icon}",

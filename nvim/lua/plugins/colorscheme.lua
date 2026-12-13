@@ -49,40 +49,15 @@ return {
         inactive_sections = {},
         winbar = {
           lualine_a = {
-            {
-              "mode",
-              fmt = function(str)
-                local m = vim.api.nvim_get_mode().mode
-                local map = {
-                  n = "n",
-                  i = "i",
-                  v = "v",
-                  ["\22"] = "v",
-                  V = "V",
-                  c = "c",
-                  R = "R",
-                  t = "t",
-                }
-                return map[m] or str:sub(1, 1)
-              end,
-              padding = 2,
-            },
+            {"mode", fmt = function() return "nvim" end, padding = 1},
+            {"filename", path = 1, padding = 1},
           },
-          lualine_b = {},
-          lualine_c = {
-            {
-              "filename",
-              path = 1,
-              padding = 0,
-            },
-          },
-          lualine_x = {},
-          lualine_y = {},
+          lualine_c = {"branch"},
+          lualine_x = {"diagnostics"},
+          lualine_y = {"fileformat"},
           lualine_z = {
-            {
-              "location",
-              padding = 2,
-            },
+            "progress",
+            function() return os.date("%H:%M") end,
           },
         },
         inactive_winbar = {

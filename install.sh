@@ -82,7 +82,7 @@ install_aur "packages-aur.txt"
 mkdir -p "$HOME/.config"
 
 # 3. symlink config dirs (most apps get their whole folder linked)
-for pkg in btop cava hypr input-remapper-2 kitty MangoHud matugen nvim qt5ct qt6ct rofi systemd uwsm vkBasalt vkSumi waybar xsettingsd; do
+for pkg in btop cava hypr input-remapper-2 kitty MangoHud matugen nvim qt5ct qt6ct rofi systemd uwsm vkBasalt vkSumi waybar waypaper xsettingsd; do
     if [ -d "$DOTDIR/$pkg" ]; then
         link_dir "$DOTDIR/$pkg" "$HOME/.config/$pkg"
     fi
