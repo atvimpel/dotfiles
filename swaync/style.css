@@ -20,14 +20,6 @@ button:focus {
     box-shadow: none;
 }
 
-#control-center-window scrolledwindow viewport box box stack > box > image {
-    opacity: 0;
-}
-
-#control-center-window scrolledwindow viewport box box stack > box > label {
-    opacity: 0;
-}
-
 /* ---------------- transparent frames ---------------- */
 
 .blank-window,
@@ -62,12 +54,19 @@ button:focus {
 .widget-backlight,
 .widget-volume,
 .widget-dnd,
-.widget-buttons-grid button,
-.notification {
+.widget-buttons-grid button {
     background: @surface_container;
     color: @on_surface_variant;
     border: 1px solid @surface;
     border-radius: 4px;
+    box-shadow: none;
+}
+
+.notification {
+    background: @surface_container;
+    color: @on_surface_variant;
+    border: 1px solid @surface;
+    border-radius: 12px;
     box-shadow: none;
 }
 

@@ -14,9 +14,4 @@ __pycache__/
 *.pyc
 
 .brand/
-wallpapers/
-*.png
-*.jpg
-*.jpeg
-*.webp
 !screenshots/*.png

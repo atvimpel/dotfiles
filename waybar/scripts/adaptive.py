@@ -27,7 +27,7 @@ IDLE_BADGE_TEXT     = "\u00a0"   # badge text when nothing is active
 # badge  keys: {icon} {value} {more}        ({more} is the overflow marker)
 # a bad template (unknown key etc.) silently falls back to the default
 ISLAND_LAYOUT       = "{icon} {value}"
-BADGE_LAYOUT        = "{icon} {value}{more}"
+BADGE_LAYOUT        = "{icon} {value}{more} "
 
 # ── Island priority (first active entry wins) ─────────────
 # Single source of truth for what the island shows. An entry left out of the

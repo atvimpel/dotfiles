@@ -22,10 +22,10 @@ window {
     background-color:       transparent;
     border:                 0;
     width:                  15%;
-    location:               south;
-    anchor:                 south;
+    location:               north;
+    anchor:                 north;
     x-offset:               0px;
-    y-offset:               -10px;
+    y-offset:               10px;
     children:               [ mainbox ];
 }
 

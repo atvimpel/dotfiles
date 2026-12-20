@@ -1,40 +1,40 @@
 /* ── Palette ─────────────────────────────────────────────────── */
-@define-color accent_color            #91cdff;
-@define-color accent_fg_color         #003350;
-@define-color accent_bg_color         #004b72;
-@define-color accent_bg_fg_color      #cce5ff;
+@define-color accent_color            #ffbb0c;
+@define-color accent_fg_color         #412d00;
+@define-color accent_bg_color         #5d4200;
+@define-color accent_bg_fg_color      #ffdea6;
 
-@define-color secondary_color         #b6c7ea;
-@define-color secondary_bg_color      #374764;
-@define-color secondary_fg_color      #d6e3ff;
+@define-color secondary_color         #dac58d;
+@define-color secondary_bg_color      #534519;
+@define-color secondary_fg_color      #f7e1a6;
 
-@define-color tertiary_color          #bdc3fa;
-@define-color tertiary_bg_color       #3d4372;
-@define-color tertiary_fg_color       #dfe0ff;
+@define-color tertiary_color          #d4c87b;
+@define-color tertiary_bg_color       #504705;
+@define-color tertiary_fg_color       #f1e494;
 
 @define-color error_color             #ffb4ab;
 
-@define-color border_color            #404850;
-@define-color border_strong           #89929b;
+@define-color border_color            #4f4535;
+@define-color border_strong           #9c8f7b;
 
-@define-color surface_low             #151c23;
-@define-color surface_mid             #192028;
-@define-color surface_high            #232b32;
-@define-color surface_highest         #2e363d;
-@define-color text_dim                #bfc7d1;
+@define-color surface_low             #221a0d;
+@define-color surface_mid             #261e11;
+@define-color surface_high            #31291a;
+@define-color surface_highest         #3c3424;
+@define-color text_dim                #d3c5af;
 
-@define-color window_bg_color         #0c141b;
-@define-color window_fg_color         #dbe3ed;
-@define-color headerbar_bg_color      #151c23;
-@define-color headerbar_fg_color      #dbe3ed;
-@define-color popover_bg_color        #192028;
-@define-color popover_fg_color        #dbe3ed;
-@define-color view_bg_color           #0c141b;
-@define-color view_fg_color           #dbe3ed;
-@define-color card_bg_color           #151c23;
-@define-color card_fg_color           #dbe3ed;
-@define-color sidebar_bg_color        #151c23;
-@define-color sidebar_fg_color        #dbe3ed;
+@define-color window_bg_color         #191206;
+@define-color window_fg_color         #f0e0ca;
+@define-color headerbar_bg_color      #221a0d;
+@define-color headerbar_fg_color      #f0e0ca;
+@define-color popover_bg_color        #261e11;
+@define-color popover_fg_color        #f0e0ca;
+@define-color view_bg_color           #191206;
+@define-color view_fg_color           #f0e0ca;
+@define-color card_bg_color           #221a0d;
+@define-color card_fg_color           #f0e0ca;
+@define-color sidebar_bg_color        #221a0d;
+@define-color sidebar_fg_color        #f0e0ca;
 @define-color sidebar_border_color    @border_color;
 @define-color sidebar_backdrop_color  @window_bg_color;
 
