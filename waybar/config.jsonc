@@ -1,9 +1,9 @@
 [
   {
     "layer": "top",
-    "position": "top",
-    "margin-bottom": 0,
-    "margin-top": 4,
+    "position": "bottom",
+    "margin-bottom": 4,
+    "margin-top": 0,
     "margin-left": 120,
     "margin-right": 120,
     "spacing": 10,
@@ -51,6 +51,7 @@
       "orientation": "horizontal",
       "modules": [
       "hyprland/window",
+      "custom/menu",
       "custom/adaptive-extra",      
       "custom/adaptive"
       ]
@@ -93,6 +94,25 @@
       "signal": 8,
       "on-click": "swaync-client -t -sw",
       "on-click-right": "swaync-client -d -sw"
+    },
+    "custom/menu": {
+      "format": "",
+      "font": "FontAwesome",
+      "rotate": 0,
+      "tooltip": "App menu",
+      "menu": "on-click-right",
+      "menu-file": "~/.config/waybar/menu.xml",
+      "menu-actions": {
+            "launcher": "pkill rofi || bash ~/.config/rofi/scripts/omniapps",
+            "browser": "helium-browser",
+            "term": "kitty",
+            "nautilus": "nautilus",
+            "blueberry": "blueberry",
+            "info": "pkill rofi || bash ~/.config/rofi/scripts/omniscreenshot",
+            "keybinds": "pkill rofi || bash ~/.config/rofi/scripts/omnicheatsheet",
+            "emoji": "pkill rofi || bash ~/.config/rofi/scripts/omniemoji",
+            "power": "pkill rofi || bash ~/.config/hypr/scripts/power-menu.sh"
+      }
     },
     "custom/updates": {
       "interval": 300,

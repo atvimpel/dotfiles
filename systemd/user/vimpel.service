@@ -1,5 +1,5 @@
 [Unit]
-Description=Vimpel chat server
+Description=wtav chat server (vimpel)
 After=network.target
 
 [Service]

@@ -1,7 +1,28 @@
 #!/usr/bin/env bash
+# dotfiles installer — run this on a fresh machine
+#   git clone https://github.com/atvimpel/dotfiles.git ~/dotfiles
+#   cd ~/dotfiles && ./install.sh
+#
+# or copy this file (plus the whole dotfiles repo) to a usb stick and run it
+# straight from the stick on the new pc.
+
 set -euo pipefail
 
-DOTDIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_URL="https://github.com/atvimpel/dotfiles.git"
+REPO_DIR="$HOME/dotfiles"
+
+# --- if we were run from a usb stick (or anywhere that isn't the real repo),
+# --- clone the real repo first and operate on that ---
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ "$SCRIPT_DIR" != "$REPO_DIR" ] && [ ! -f "$REPO_DIR/install.sh" ]; then
+    echo ":: dotfiles not found at $REPO_DIR — cloning from github"
+    if [ -d "$REPO_DIR" ]; then
+        rm -rf "$REPO_DIR"
+    fi
+    git clone "$REPO_URL" "$REPO_DIR"
+fi
+
+DOTDIR="$REPO_DIR"
 
 echo ":: dotfiles installer"
 echo "   target: $DOTDIR"
@@ -105,9 +126,27 @@ if [ -f "$DOTDIR/homes/.zshrc" ]; then
 fi
 
 # 6. wallpapers (gitignored — keep large images out of the repo; stow the dir itself)
-if [ -d "$DOTDIR/wallpapers" ] && [ -L "$HOME/wallpapers" -o ! -e "$HOME/wallpapers" ]; then
+if [ -d "$DOTDIR/wallpapers" ] && { [ -L "$HOME/wallpapers" ] || [ ! -e "$HOME/wallpapers" ]; }; then
     link_dir "$DOTDIR/wallpapers" "$HOME/wallpapers"
 fi
 
+# 7. systemd user units — enable + start so your services come back up
+mkdir -p "$HOME/.config/systemd/user"
+if [ -d "$DOTDIR/.config/systemd/user" ]; then
+    for f in "$DOTDIR/.config/systemd/user/"*.service; do
+        [ -e "$f" ] || continue
+        name="$(basename "$f")"
+        link_file "$f" "$HOME/.config/systemd/user/$name"
+    done
+fi
+
+systemctl --user daemon-reload 2>/dev/null || true
+for s in bitchord-addon bitchord-webdav ssh-tunnel uptime-kuma vaultwarden vimpel vimpel-panel waybar-cava; do
+    if [ -f "$HOME/.config/systemd/user/$s.service" ]; then
+        systemctl --user enable --now "$s" 2>/dev/null || echo "  ! $s failed to start"
+    fi
+done
+
 echo ""
 echo "done. run 'matugen image ~/wallpapers/<your-wallpaper>' to regenerate colors."
+echo "then: sudo tailscale up   (tailscale state was rsynced over separately)"

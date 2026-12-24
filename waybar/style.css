@@ -26,6 +26,7 @@ window#waybar {
 #custom-space,
 #custom-bt-battery,
 #custom-updates,
+#custom-menu,
 #submap,
 #tray,
 #network,
@@ -50,6 +51,11 @@ window#waybar {
   font-family: "Monaspace Argon Var";
 }
 
+#custom-menu {
+    font-family: "FontAwesome";
+    padding-top: 2px;
+}
+
 #custom-adaptive-extra:hover,
 #custom-clock:hover,
 #submap:hover,
@@ -58,6 +64,7 @@ window#waybar {
 #custom-space:hover,
 #custom-bt-battery:hover,
 #custom-updates:hover,
+#custom-menu:hover,
 #network:hover,
 #pulseaudio:hover,
 #backlight:hover,
@@ -92,6 +99,10 @@ window#waybar {
 }
 
 #custom-adaptive-extra {
+  margin: 0 1 0 0px;
+}
+
+#custom-menu {
   margin: 0 1 0 0px;
 }
 
@@ -384,36 +395,49 @@ tooltip label {
 }
 
 /* ── Menu ────────────────────────────────────────────────── */
+/* the adw-gtk3 theme draws a 1px ring on the popup's decoration node
+   (box-shadow 0 0 0 1px), not on `menu` — so it needs killing here */
+.csd.popup decoration {
+    box-shadow: none;
+}
+
 menu {
     margin-top: 8px;
-    background-color: @surface;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
     color: @on_surface;
     border-radius: 12;
-    padding: 4px 0;
+    padding: 2px 0;
     font-size: 12px;
     font-weight: 600;
 }
 
 menuitem {
-    margin: 0;
-    padding: 5px 14px;
-    border-radius: 12;
+    margin: 1px 5px;
+    padding: 6px 12px;
+    border-radius: 4;
+    background-color: @surface_container;
+    color: @on_surface_variant;
     transition:
         background-color 0.08s linear,
         color            0.08s linear;
 }
 
+menuitem:first-child {
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+menuitem:last-child {
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
 menuitem:hover {
     background-color: @primary;
     color: @on_primary;
+    border-radius: 14px;
 }
-
-menu separator {
-    background-color: @surface_container_low;
-    margin: 4px 12px;
-    min-height: 1px;
-    border-radius: 12;
-}
-
 
 

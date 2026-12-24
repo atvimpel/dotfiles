@@ -10,6 +10,7 @@ local BROWSER = "helium-browser"
 local OMNIAPPS = "bash ~/.config/rofi/scripts/omniapps"
 local SCREENSHOT = "bash ~/.config/rofi/scripts/omniscreenshot"
 local OMNIKEYS = "bash ~/.config/rofi/scripts/omnicheatsheet"
+local OMNIEMOJI = "bash ~/.config/rofi/scripts/omniemoji"
 local power_menu = "bash ~/.config/hypr/scripts/power-menu.sh"
 
 local HELIUM_FLAGS = "--password-store=basic"
@@ -142,10 +143,7 @@ hl.bind(main_mod .. " + M", hl.dsp.submap("window"))
 -- --- Launchers ---
 hl.bind(main_mod .. " + D", hl.dsp.exec_cmd("pkill rofi || " .. OMNIAPPS)) -- app launcher (most used first)
 hl.bind(main_mod .. " + K", hl.dsp.exec_cmd("pkill rofi || " .. OMNIKEYS)) -- keybinds reference
-hl.bind(
-	main_mod .. " + period",
-	hl.dsp.exec_cmd("pkill rofi || rofi -show emoji -p Omniemoji -theme ~/.config/rofi/config.rasi")
-)
+hl.bind(main_mod .. " + period", hl.dsp.exec_cmd("pkill rofi || " .. OMNIEMOJI)) -- emoji picker
 
 -- --- Apps ---
 hl.bind(main_mod .. " + T", hl.dsp.exec_cmd(TERMINAL)) -- tiled terminal

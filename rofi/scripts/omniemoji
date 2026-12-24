@@ -1,0 +1,27 @@
+#!/bin/bash
+# omniemoji — emoji picker. type to filter, Enter copies the glyph to the clipboard.
+# data: gemoji db (shipped by oh-my-zsh), cached like omnicheatsheet does.
+THEME="$HOME/.config/rofi/config.rasi"
+DB="/usr/share/oh-my-zsh/plugins/emoji/gemoji_db.json"
+CACHE_DIR="$HOME/.cache/omnisearch"
+CACHE="$CACHE_DIR/omniemoji"
+PROMPT="󰎝  emoji"
+SOUND="$HOME/.sounds/omniscript.wav"
+
+[[ -f "$DB" ]] || { notify-send "Emoji" "gemoji_db.json not found" -t 3000; exit 1; }
+mkdir -p "$CACHE_DIR"
+
+if [[ ! -s "$CACHE" || "$DB" -nt "$CACHE" || "$0" -nt "$CACHE" ]]; then
+  jq -r '.[] | "\(.emoji) \(.description) \(.aliases|join(" ")) \(.tags|join(" "))"' "$DB" |
+    awk '!seen[$1]++' >"$CACHE"
+fi
+
+[[ ! -s "$CACHE" ]] && { notify-send "Emoji" "no emoji data" -t 3000; exit 1; }
+
+choice=$(rofi -dmenu -i -p "$PROMPT" -theme "$THEME" <"$CACHE") || exit 0
+[[ -z "$choice" ]] && exit 0
+
+emoji=${choice%% *}
+printf '%s' "$emoji" | wl-copy
+[[ -f "$SOUND" ]] && paplay "$SOUND" &
+notify-send "Emoji" "$emoji copied" -t 1500

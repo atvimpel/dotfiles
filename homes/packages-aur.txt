@@ -11,3 +11,11 @@ tsshd
 vencord
 vencord-installer-git
 vesktop
+android-sdk-cmdline-tools-latest
+fjordlauncher-bin
+opsec
+shc
+stremio-service-bin
+trash
+ttf-google-sans-code-vf
+ttf-google-sans-flex-variable
