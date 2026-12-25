@@ -4,10 +4,10 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/mari/.local/share/vimpel
+WorkingDirectory=/home/iota/.local/share/vimpel
 Environment=PORT=8800
-Environment=VIMPEL_DATA_DIR=/home/mari/.local/state/vimpel
-ExecStart=/home/mari/.local/share/vimpel/venv/bin/python -m backend.server
+Environment=VIMPEL_DATA_DIR=/home/iota/.local/state/vimpel
+ExecStart=/home/iota/.local/share/vimpel/venv/bin/python -m backend.server
 Restart=on-failure
 RestartSec=2
 
