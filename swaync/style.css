@@ -266,11 +266,13 @@ scale slider {
 
 .notification-row {
     margin: 0;
-    padding: 1px 0;
+    border-radius: 24px;
+    padding: 2px 14px;
 }
 
 .notification-background {
     margin: 0;
+    padding: 6px 10px;
     padding: 0;
 }
 

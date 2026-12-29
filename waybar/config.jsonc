@@ -1,11 +1,11 @@
 [
   {
     "layer": "top",
-    "position": "bottom",
-    "margin-bottom": 4,
-    "margin-top": 0,
-    "margin-left": 120,
-    "margin-right": 120,
+    "position": "top",
+    "margin-top": 7,
+    "margin-bottom": 5,
+    "margin-left": 8,
+    "margin-right": 8,
     "spacing": 10,
     "fixed-center": true,
     "mode": "dock",
@@ -19,20 +19,7 @@
       "custom/updates",
       "hyprland/submap"
     ],
-    "modules-center": ["wlr/taskbar"],
     "tooltip": true,
-    "custom/space": {
-      "tooltip": true,
-      "format": "{text}",
-      "rotate": 0,
-      "exec": "~/.config/waybar/scripts/workspace.sh",
-      "escape": false,
-      "return-type": "json",
-      "on-click": "bash ~/.config/waybar/scripts/workspace-overview.sh",
-      "on-click-right": "bash ~/.config/waybar/scripts/workspace-jump.sh",
-      "on-scroll-up": "bash ~/.config/waybar/scripts/workspace-scroll.sh e+1",
-      "on-scroll-down": "bash ~/.config/waybar/scripts/workspace-scroll.sh e-1"
-    },
     "hyprland/submap": {
       "format": "{}",
       "tooltip": true,
@@ -50,31 +37,19 @@
     "group/adaptive": {
       "orientation": "horizontal",
       "modules": [
-      "hyprland/window",
-      "custom/menu",
-      "custom/adaptive-extra",      
-      "custom/adaptive"
+        "hyprland/window",
+        "custom/menu",
+        "custom/adaptive-extra",
+        "custom/adaptive"
       ]
     },
     "hyprland/window": {
-      "format": "↘ {title}",
-      "fallback": "Home"
-    },
-    "wlr/taskbar": {
-      "format": "{icon}",
-      "icon-size": 16,
-      "icon-theme": "Papirus",
-      "tooltip-format": "{title}",
-      "on-click": "activate",
-      "on-click-middle": "close",
-      "on-click-right": "minimize",
-      "all-outputs": false,
-      "active-first": false
+      "format": "\uec3f  {title}",
+      "fallback": "Desktop"
     },
     "custom/adaptive": {
-      "interval": 0.1,
+      "interval": 0.5,
       "format": "{}",
-      "rotate": 0,
       "tooltip": true,
       "exec": "~/.config/waybar/scripts/adaptive.py",
       "return-type": "json",
@@ -85,9 +60,8 @@
       "on-scroll-down": "~/.config/waybar/scripts/adaptive.py --seek-back"
     },
     "custom/adaptive-extra": {
-      "interval": 0.5,
+      "interval": 1,
       "format": "{}",
-      "rotate": 0,
       "tooltip": true,
       "exec": "~/.config/waybar/scripts/adaptive.py --extra",
       "return-type": "json",
@@ -96,29 +70,25 @@
       "on-click-right": "swaync-client -d -sw"
     },
     "custom/menu": {
-      "format": "",
-      "font": "FontAwesome",
-      "rotate": 0,
+      "format": "\uf0c9",
       "tooltip": "App menu",
       "menu": "on-click-right",
       "menu-file": "~/.config/waybar/menu.xml",
       "menu-actions": {
-            "launcher": "pkill rofi || bash ~/.config/rofi/scripts/omniapps",
-            "browser": "helium-browser",
-            "term": "kitty",
-            "nautilus": "nautilus",
-            "blueberry": "blueberry",
-            "info": "pkill rofi || bash ~/.config/rofi/scripts/omniscreenshot",
-            "keybinds": "pkill rofi || bash ~/.config/rofi/scripts/omnicheatsheet",
-            "emoji": "pkill rofi || bash ~/.config/rofi/scripts/omniemoji",
-            "power": "pkill rofi || bash ~/.config/hypr/scripts/power-menu.sh"
+        "launcher": "pkill rofi || bash ~/.config/rofi/scripts/omniapps",
+        "browser": "helium-browser",
+        "term": "kitty",
+        "nautilus": "nautilus",
+        "blueberry": "blueberry",
+        "info": "pkill rofi || bash ~/.config/rofi/scripts/omniscreenshot",
+        "keybinds": "pkill rofi || bash ~/.config/rofi/scripts/omnicheatsheet",
+        "emoji": "pkill rofi || bash ~/.config/rofi/scripts/omniemoji",
+        "power": "pkill rofi || bash ~/.config/hypr/scripts/power-menu.sh"
       }
     },
     "custom/updates": {
       "interval": 300,
       "format": "{}",
-      "font": "Monaspace Argon",
-      "rotate": 0,
       "exec": "python3 ~/.config/waybar/scripts/updates.py",
       "return-type": "json",
       "tooltip": true,
@@ -167,6 +137,32 @@
         "\udb80\udce0"
       ],
       "tooltip-format": "Brightness: {percent}%"
+    }
+  },
+  {
+    "layer": "top",
+    "position": "right",
+    "margin-top": 5,
+    "margin-bottom": 5,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 10,
+    "fixed-center": true,
+    "mode": "dock",
+    "modules-right": [
+      "wlr/taskbar"
+    ],
+    "tooltip": true,
+    "wlr/taskbar": {
+      "format": "{icon}",
+      "icon-size": 24,
+      "icon-theme": "Papirus",
+      "tooltip-format": "{title}",
+      "on-click": "activate",
+      "on-click-middle": "close",
+      "on-click-right": "minimize",
+      "all-outputs": false,
+      "active-first": false
     }
   }
 ]

@@ -1,9 +1,9 @@
 {
     "$schema": "/etc/xdg/swaync/configSchema.json",
-    "positionX": "center",
-    "positionY": "top",
-    "control-center-positionX": "center",
-    "control-center-positionY": "bottom",
+    "positionX": "right",
+    "positionY": "bottom",
+    "control-center-positionX": "left",
+    "control-center-positionY": "top",
     "control-center-margin-top": 14,
     "control-center-margin-bottom": 14,
     "control-center-margin-right": 14,
@@ -31,14 +31,14 @@
     "hide-on-action": false,
     "script-fail-notify": true,
     "widgets": [
-        "notifications",
-        "title",
         "mpris",
         "backlight",
         "volume",
         "dnd",
         "buttons-grid#top",
-        "buttons-grid#compact"
+        "buttons-grid#compact",
+        "title",
+        "notifications"
     ],
     "widget-config": {
         "title": {

@@ -59,3 +59,7 @@ output_path = '~/github/stocki.nx.kg/web-vars.css'
 [templates.web-light]
 input_path = './templates/web-colors-light.css'
 output_path = '~/github/stocki.nx.kg/web-vars-light.css'
+
+[templates.firefox-one]
+input_path = './templates/colors-firefox.css'
+output_path = '~/firefoxOneLineSafariTheme/matugen-colors.css'

@@ -19,3 +19,4 @@ stremio-service-bin
 trash
 ttf-google-sans-code-vf
 ttf-google-sans-flex-variable
+

@@ -3,7 +3,7 @@ import os
 import subprocess
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "waybar"))
 import waybar_tooltip as wt
 
 
@@ -27,7 +27,7 @@ def get_updates():
     if total > 0:
         noun = "update" if total == 1 else "updates"
         text = f"󰚰 {total}"
-        tip = wt.card(str(total), noun, [f"Official {pacman} · AUR {aur}"], color=wt.WARN)
+        tip = wt.card(str(total), noun, [f"Official {pacman} · AUR {aur}"], color=wt.OK)
         cls = "update"
     else:
         text = "󰚰 0"  # always show the badge, even when clean
@@ -35,7 +35,6 @@ def get_updates():
         cls = "updated"
 
     wt.emit(text, cls, tip, alt=str(total))
-
 
 if __name__ == "__main__":
     get_updates()

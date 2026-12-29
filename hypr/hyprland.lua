@@ -41,8 +41,6 @@ hl.on("hyprland.start", function()
 	-- ui layer
 	hl.exec_cmd("swaync")
 	hl.exec_cmd("hyprpm reload")
-	-- load patched hyprbars with side title-bar support
-	hl.exec_cmd("hyprctl plugin load ~/.config/hypr/plugins/hyprbars.so")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("awww-daemon")
@@ -67,7 +65,7 @@ hl.config({
 	decoration = {
 		active_opacity = 1,
 		inactive_opacity = 1,
-		rounding = 12,
+		rounding = 24,
 		rounding_power = 2,
 
 		blur = {
@@ -82,6 +80,8 @@ hl.config({
 		dim_inactive = false,
 		dim_strength = 0.15,
 		dim_special = 0.2,
+
+		screen_shader = "~/dotfiles/hypr/shaders/rounded.frag",
 
 		shadow = {
 			enabled = true,
@@ -106,10 +106,10 @@ hl.config({
 	general = {
 		border_size = 2,
 		gaps_in = 5,
-		gaps_out = 12,
+		gaps_out = 6,
 		resize_on_border = false,
 		col = {
-			active_border = colors.primary,
+			active_border = colors.outline,
 			inactive_border = colors.outline_variant,
 		},
 		snap = {

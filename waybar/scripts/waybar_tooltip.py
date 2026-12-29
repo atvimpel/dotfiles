@@ -3,17 +3,53 @@
 Every tooltip is a card: a big hero value, a label under it, faint sublines,
 an optional bar, then a small footer, with no rules or borders. Bars fill from the left.
 The hero takes the state colour, and a live dot marks something ongoing.
+Colours are read from ~/.config/waybar/theme.css (matugen), falling back to colors.css,
+so they follow theme changes automatically.
 """
 import html
 import json
+import os
 
 BAR_CELLS = 10
 FOOT_SEP = "   ·   "
 
+
+def _load_theme_colors(path):
+    colors = {}
+    if not os.path.exists(path):
+        return colors
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if not line.startswith("@define-color"):
+                continue
+            parts = line.split()
+            if len(parts) >= 3:
+                colors[parts[1]] = parts[2].rstrip(";")
+    return colors
+
+
+_THEME = _load_theme_colors(os.path.expanduser("~/.config/waybar/theme.css")) or \
+         _load_theme_colors(os.path.expanduser("~/.config/waybar/colors.css"))
+
+def _theme(name, fallback):
+    return _THEME.get(name, fallback)
+
+
+def _brighten(hex_color, factor=1.15):
+    """Lighten a #rrggbb colour by *factor* (clamped at 255)."""
+    hex_color = hex_color.lstrip("#")
+    r, g, b = (int(hex_color[i:i + 2], 16) for i in (0, 2, 4))
+    r = min(255, int(r * factor))
+    g = min(255, int(g * factor))
+    b = min(255, int(b * factor))
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
 # Colours from the Material palette in theme.css
-OK = "#0052dc"      # primary: connected, up to date, charging
-WARN = "#675687"    # tertiary: attention, pending, in use
-ALERT = "#ba1a1a"   # error: low battery, hot, recording
+OK   = _brighten(_theme("primary", "#0052dc"))      # primary: connected, up to date, charging
+WARN = _brighten(_theme("on_tertiary", "#675687"))  # tertiary: attention, pending, in use
+ALERT = _brighten(_theme("error", "#ba1a1a"))       # error: low battery, hot, recording
 
 
 def esc(text):

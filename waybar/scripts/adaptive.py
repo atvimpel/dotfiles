@@ -17,7 +17,6 @@ import waybar_tooltip as wt
 BAR_WIDTH_COMPACT   = 10         # island bar, in block cells (heavier line)
 BADGE_CELLS         = 4          # badge tooltip bar
 BAR_FONT            = "Google Sans Flex"
-BAR_DIM_ALPHA       = "25%"      # empty part of the bar
 DND_ALPHA           = "55%"      # bar/number alpha while do-not-disturb is shown
 NUM_GAP             = "   "      # space between bar and numbers
 IDLE_BADGE_TEXT     = "\u00a0"   # badge text when nothing is active
@@ -26,8 +25,8 @@ IDLE_BADGE_TEXT     = "\u00a0"   # badge text when nothing is active
 # island keys: {icon} {bar} {gap} {value}   ({gap} is NUM_GAP, empty if bar or value is empty)
 # badge  keys: {icon} {value} {more}        ({more} is the overflow marker)
 # a bad template (unknown key etc.) silently falls back to the default
-ISLAND_LAYOUT       = "{icon} {value}"
-BADGE_LAYOUT        = "{icon} {value}{more} "
+ISLAND_LAYOUT       = "{icon} {value}{more}"
+BADGE_LAYOUT        = "{icon} {value}"
 
 # ── Island priority (first active entry wins) ─────────────
 # Single source of truth for what the island shows. An entry left out of the
@@ -61,12 +60,27 @@ BADGE_OVERFLOW_GAP   = " "
 BADGE_IDLE_TIME      = True
 BADGE_IDLE_TIME_FMT  = "%H:%M · %a %d"
 BADGE_OVERFLOW_ALPHA = "45%"
+
+# ── Badge clock ──────────────────────────────────────────
+BADGE_CLOCK      = True          # show the clock in the badge
+BADGE_CLOCK_FMT  = "%H:%M"       # clock format
+BADGE_CLOCK_DATE = "%a %d %b"    # date line in the clock tooltip
+BADGE_CLOCK_DOT  = True          # ● in front of the time while notifications wait
 BADGE_TT_LIST_OTHERS = True      # "also: ..." line in the badge tooltip
 
-# ── Tooltip ────────────────────────────────────────────────
-TT_CHARGING_COLOR   = "#0052dc"
-TT_LOW_COLOR        = "#ba1a1a"
-TT_WARN_COLOR       = "#675687"
+
+
+
+
+
+
+# the clock dot should cut through like the media dot — bright source colour
+# ── Tooltip colours (same palette as waybar_tooltip) ──────
+TT_CHARGING_COLOR   = wt.OK
+TT_LOW_COLOR        = wt.ALERT
+TT_WARN_COLOR       = wt.WARN
+BADGE_DOT_COLOR     = wt.OK
+
 TT_SHOW_UPTIME      = True
 TT_SHOW_METERED     = True
 TT_SHOW_POWER       = False      # battery watts / volts in the footer strip
@@ -98,8 +112,6 @@ BT_FLASH_SECS       = 2
 USB_FLASH_SECS      = 2
 TEMP_BLINK_PERIOD   = 0.75
 TEMP_BLINK_ON       = 0.5
-NOTIF_BLINK_PERIOD  = 0.45
-NOTIF_BLINK_ON      = 0.3
 NOTIF_BAR_MAX       = 5          # island bar saturates at this many
 NOTIF_TT_MAX        = 8          # tooltip bar saturates at this many
 
@@ -110,11 +122,6 @@ HW_CACHE_SECS       = 2
 METERED_CACHE_SECS  = 30
 MUSIC_CACHE_SECS    = 0          # 0 = always poll
 
-# ── Sparklines ─────────────────────────────────────────────
-SPARK_CACHE_FILE    = f"{CACHE_DIR}/spark_history.json"
-SPARK_MAX_SAMPLES   = 60         # keep last 60 polls (~1 min at 1s interval)
-SPARK_WIDTH         = 12         # chars in tooltip sparkline
-SPARKS              = ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
 
 # ── Actions ────────────────────────────────────────────────
 SWAYNC_PANEL_CMD    = ["swaync-client", "-t", "-sw"]
@@ -122,28 +129,6 @@ SWAYNC_DND_CMD      = ["swaync-client", "-d", "-sw"]
 WAYBAR_SIGNAL       = 8          # RTMIN+N used to refresh the module
 SEEK_STEP_SECS      = 5
 SCREENREC_PROCESS   = "gpu-screen-recorder"
-
-# ── Cava visualizer (music bar) ────────────────────────────
-CAVA_ENABLED        = True
-CAVA_BARS           = BAR_WIDTH_COMPACT   # one cava bar per block cell
-# Eight glyphs, smallest first. Swap for a thinner look, e.g. braille:
-#   "⡀⣀⣄⣤⣦⣶⣷⣿"   (dotted, thin)   or   "⠁⠃⠇⡇⣇⣧⣷⣿"   (thinner left-weighted)
-CAVA_STEPS          = ["⡀", "⣀", "⣄", "⣤", "⣦", "⣶", "⣷", "⣿"]
-CAVA_ATTACK         = 0.9                 # how fast a bar rises toward a new level (0-1)
-CAVA_RELEASE        = 0.3                # how fast it falls; lower = slower, smoother drop
-CAVA_STALE_SECS     = 1.5                 # older frame = cava not running, use progress bar
-CAVA_CONF_FILE      = f"{CACHE_DIR}/cava.conf"
-CAVA_FRAME_FILE     = f"{CACHE_DIR}/cava_frame.txt"
-CAVA_CONFIG_TEXT    = f"""[general]
-bars = {CAVA_BARS}
-framerate = 60
-
-[output]
-method = raw
-raw_target = /dev/stdout
-data_format = ascii
-ascii_max_range = 7
-"""
 
 # ── Files ──────────────────────────────────────────────────
 FLASH_FILE          = "/tmp/waybar_adaptive_flash"
@@ -191,8 +176,6 @@ STATE_LABELS = {
 }
 
 # Vertical block levels per cell for horizontal bar: 8 levels (0 to 8).
-BLOCK_STEPS = [" ", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
-BLOCK_SUB   = 8
 
 BASE_URGENCY = {
     "temp-warning":     100,
@@ -291,17 +274,6 @@ def cached(key, ttl, fn):
     return val
 
 
-def make_bar(filled, total, dim_alpha=BAR_DIM_ALPHA):
-    """Continuous heavy horizontal line progress bar using ━."""
-    total_int = int(round(total))
-    if total_int <= 0:
-        return ""
-    filled_cells = max(0, min(int(round(filled)), total_int))
-    empty_cells = max(0, total_int - filled_cells)
-
-    on = "━" * filled_cells
-    off = f"<span alpha='{dim_alpha}'>{'━' * empty_cells}</span>" if empty_cells else ""
-    return off + on
 
 
 def fmt_time(seconds):
@@ -329,124 +301,44 @@ def set_footer_extras(watt, volt, cpu_temp, gpu_temp):
             _FOOTER_EXTRA.append(" ".join(bits))
 
 
-def load_spark_history():
-    """Load sparkline history from cache."""
-    try:
-        with open(SPARK_CACHE_FILE) as f:
-            return json.load(f)
-    except (OSError, ValueError, json.JSONDecodeError):
-        return {}
 
 
-def save_spark_history(hist):
-    """Save sparkline history to cache."""
-    try:
-        os.makedirs(CACHE_DIR, exist_ok=True)
-        tmp = f"{SPARK_CACHE_FILE}.{os.getpid()}.tmp"
-        with open(tmp, "w") as f:
-            json.dump(hist, f)
-        os.replace(tmp, SPARK_CACHE_FILE)
-    except (OSError, TypeError):
-        pass
 
 
-def update_spark_history(hist, key, value):
-    """Append value to history[key], trim to SPARK_MAX_SAMPLES."""
-    if key not in hist:
-        hist[key] = []
-    hist[key].append(value)
-    if len(hist[key]) > SPARK_MAX_SAMPLES:
-        hist[key] = hist[key][-SPARK_MAX_SAMPLES:]
 
 
-def render_sparkline(values, width=SPARK_WIDTH):
-    """Render a sparkline from numeric values."""
-    if not values:
-        return " " * width
-    mn, mx = min(values), max(values)
-    if mx == mn:
-        return SPARKS[0] * width
-    step = (mx - mn) / 7
-    recent = values[-width:] if len(values) >= width else values
-    return "".join(SPARKS[min(7, int((v - mn) / step))] for v in recent)
 
 
-def spark_tooltip_lines(s):
-    """Generate sparkline tooltip lines for battery, CPU, RAM, temp."""
-    hist = load_spark_history()
-    update_spark_history(hist, "bat", s.cap)
-    update_spark_history(hist, "cpu", s.cpu_temp or 0)
-    update_spark_history(hist, "ram", 0)  # placeholder - no RAM polling yet
-    if s.gpu_temp is not None:
-        update_spark_history(hist, "gpu", s.gpu_temp)
-    elif s.cpu_temp is not None:
-        update_spark_history(hist, "temp", s.cpu_temp)
-    save_spark_history(hist)
 
-    lines = []
-    if hist.get("bat"):
-        lines.append(f"<span alpha=\'75%\'>bat  {render_sparkline(hist["bat"])}  {s.cap}%</span>")
-    if hist.get("cpu"):
-        cpu_val = s.cpu_temp if s.cpu_temp is not None else 0
-        lines.append(f"<span alpha=\'75%\'>cpu  {render_sparkline(hist["cpu"])}  {cpu_val:.0f}°C</span>")
-    if hist.get("gpu"):
-        lines.append(f"<span alpha=\'75%\'>gpu  {render_sparkline(hist["gpu"])}  {s.gpu_temp:.0f}°C</span>")
-    elif hist.get("temp"):
-        temp_val = s.cpu_temp if s.cpu_temp is not None else 0
-        lines.append(f"<span alpha=\'75%\'>tmp  {render_sparkline(hist["temp"])}  {temp_val:.0f}°C</span>")
-    return lines
+
+
+def make_bar(filled, total):
+    return wt.bar(filled, total)
 
 
 def tooltip(bar_str, headline, sub1="", sub2="", cap=0, stat="Unknown",
-            uptime_str="", metered=False, s=None,
+            uptime_str="", metered=False,
             hero=None, hero_color=None, dot_color=None):
-    parts = []
-
-    if hero is not None:
-        tint = f" foreground='{hero_color}' background='{hero_color}' bgalpha='18%'" if hero_color else ""
-        parts.append(f"<span size='xx-large' weight='bold'{tint}>{html.escape(str(hero), quote=False)}</span>")
-        parts.append(wt.sub(headline))
-    else:
-        parts.append(wt.head(headline))
-
-    if sub1:
-        line = wt.sub(sub1)
-        if dot_color:
-            line = f"<span foreground='{dot_color}'>●</span> " + line
-        parts.append(line)
-    if sub2:
-        parts.append(wt.sub(sub2))
-
-    if bar_str:
-        parts.append(bar_str)
-
-    if s is not None:
-        spark_lines = spark_tooltip_lines(s)
-        if spark_lines:
-            parts.append("")
-            parts.extend(spark_lines)
-
-    strip_bits = []
-    bat_color = None
+    """Card tooltip: hero, headline, sublines, optional bar, footer strip."""
     if stat == "Charging":
         bat_color = TT_CHARGING_COLOR
     elif stat == "Discharging" and cap < LOW_BAT_THRESHOLD:
         bat_color = TT_LOW_COLOR
-
-    if bat_color:
-        strip_bits.append(f"<span foreground='{bat_color}'>{cap}%</span>")
     else:
-        strip_bits.append(f"{cap}%")
+        bat_color = None
+    cap_txt = f"<span foreground='{bat_color}'>{cap}%</span>" if bat_color else f"{cap}%"
 
+    strip = [cap_txt]
     if TT_SHOW_UPTIME and uptime_str:
-        strip_bits.append(uptime_str)
+        strip.append(wt.esc(uptime_str))
     if TT_SHOW_METERED and metered:
-        strip_bits.append("metered")
-    strip_bits.extend(_FOOTER_EXTRA)
+        strip.append("metered")
+    strip.extend(wt.esc(x) for x in _FOOTER_EXTRA)
+    foot = f"<span alpha='45%' size='small'>{'   ·   '.join(strip)}</span>"
 
-    parts.append("<span alpha='45%' size='small'>" + "   ·   ".join(strip_bits) + "</span>")
-
-    return "\n".join(parts)
+    return wt.card(hero_value=hero, label=headline, subs=[sub1, sub2],
+                   color=hero_color, live=dot_color,
+                   bar_line=bar_str or None, foot=foot)
 
 # ── Tooltip builders (shared by island and badge) ─────────
 
@@ -661,9 +553,6 @@ def is_hardware_active():
                 app   = props.get("application.name", "").lower()
                 if info.get("state") == "running":
                     if "Audio/Source" in mc or "Stream/Input/Audio" in mc:
-                        # cava captures a monitor stream; it is not a mic.
-                        if "cava" in nn or "cava" in app:
-                            continue
                         if "monitor" not in nn and "monitor" not in mc.lower():
                             mic_active = True
                             break
@@ -796,78 +685,6 @@ def get_music_data():
         "title": title, "artist": artist, "album": album,
         "position": pos, "length": length,
     }
-
-
-# ── Cava ───────────────────────────────────────────────────
-def run_cava_daemon():
-    """Long-running: read cava's ascii frames and keep the latest one on disk."""
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    with open(CAVA_CONF_FILE, "w") as f:
-        f.write(CAVA_CONFIG_TEXT)
-    proc = subprocess.Popen(
-        ["cava", "-p", CAVA_CONF_FILE],
-        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1,
-    )
-    try:
-        for line in proc.stdout:
-            frame = line.strip()
-            if not frame:
-                continue
-            tmp = f"{CAVA_FRAME_FILE}.{os.getpid()}.tmp"
-            with open(tmp, "w") as f:
-                f.write(frame)
-            os.replace(tmp, CAVA_FRAME_FILE)
-    finally:
-        proc.terminate()
-
-
-def run_cava_stream():
-    """Long-running for waybar's custom module: one JSON line per cava frame.
-    Also keeps the frame file current, so the music bar can use it."""
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    with open(CAVA_CONF_FILE, "w") as f:
-        f.write(CAVA_CONFIG_TEXT)
-    proc = subprocess.Popen(
-        ["cava", "-p", CAVA_CONF_FILE],
-        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1,
-    )
-    smooth = [0.0] * CAVA_BARS
-    try:
-        for line in proc.stdout:
-            raw = [int(v) for v in line.replace("%", "").split(";") if v.strip().isdigit()][:CAVA_BARS]
-            if not raw:
-                continue
-            for i, v in enumerate(raw):
-                rate = CAVA_ATTACK if v > smooth[i] else CAVA_RELEASE
-                smooth[i] += (v - smooth[i]) * rate
-            levels = [round(x) for x in smooth[:len(raw)]]
-            tmp = f"{CAVA_FRAME_FILE}.{os.getpid()}.tmp"
-            with open(tmp, "w") as f:
-                f.write(";".join(str(v) for v in levels))
-            os.replace(tmp, CAVA_FRAME_FILE)
-            print(json.dumps({"text": f"<span font_family='{BAR_FONT}'>{cava_bar(levels)}</span>",
-                              "class": "cava", "tooltip": ""}), flush=True)
-    finally:
-        proc.terminate()
-
-
-def read_cava_levels():
-    """Latest cava levels (0-7 per bar), or None if the daemon isn't running."""
-    if not CAVA_ENABLED:
-        return None
-    try:
-        if time.time() - os.path.getmtime(CAVA_FRAME_FILE) > CAVA_STALE_SECS:
-            return None
-        with open(CAVA_FRAME_FILE) as f:
-            vals = [int(v) for v in f.read().replace("%", "").split(";") if v.strip().isdigit()]
-        return vals[:CAVA_BARS] or None
-    except (OSError, ValueError):
-        return None
-
-
-def cava_bar(levels):
-    # Level 0 uses the smallest block, not a space, so every cell has the same glyph family.
-    return "".join(CAVA_STEPS[max(1, min(len(CAVA_STEPS) - 1, v))] for v in levels)
 
 
 # ── Temperature ───────────────────────────────────────────
@@ -1126,10 +943,10 @@ def gather_state() -> State:
     flash_active, flash_icon, c_window = handle_flash(stat, cap)
 
     hw_alert    = bool(ENABLED["hardware"] and cached("hw", HW_CACHE_SECS, is_hardware_active))
-    notif_count = get_notification_count() if ENABLED["notifications"] else 0
-    dnd_active  = get_dnd_state() if ENABLED["dnd"] else False
+    notif_count = cached("notif", 1, get_notification_count) if ENABLED["notifications"] else 0
+    dnd_active  = cached("dnd", 1, get_dnd_state) if ENABLED["dnd"] else False
     m           = cached("music", MUSIC_CACHE_SECS, get_music_data) if ENABLED["music"] else None
-    auth_active = is_auth_active() if ENABLED["auth"] else False
+    auth_active = cached("auth", 1, is_auth_active) if ENABLED["auth"] else False
 
     if ENABLED["temp"]:
         cpu_temp, gpu_temp = cached("temps", TEMP_CACHE_SECS, get_temps)
@@ -1384,7 +1201,6 @@ def _r_music(s):
     is_paused = s.m["status"] == "Paused"
     state = "music-paused" if is_paused else "music"
     icon = "󰏤" if is_paused else "󰝚"
-    # No bar here: the cava stream module is the visualizer.
     text = split_text(icon, "", (fmt_time(s.m["position"]),))
     return text, state, tt_music(s.m, s.cap, s.stat, s.uptime_str, s.metered)
 
@@ -1430,6 +1246,35 @@ def render_island(s: State):
     Dispatches on s.layer, which pick_layer() chose from ISLAND_PRIORITY.
     The class is a string, or a list when the idle state adds an extra class."""
     return ISLAND_RENDERERS.get(s.layer, _r_idle)(s)
+
+
+def notif_circle(n):
+    """Count as a circled digit (①..⑳), or ⑳+ beyond 20."""
+    if n <= 0:
+        return ""
+    if n > 20:
+        return "\u2473+"
+    return chr(0x2460 + n - 1)
+
+
+def clock_badge_text(notif_count, more=""):
+    """HH:MM with a circled notification count in front while notifications wait."""
+    now = datetime.now().strftime(BADGE_CLOCK_FMT)
+    # same font family and size as the clock text, so the glyph shares its baseline
+    dot = (f"<span font_family='{BAR_FONT}' foreground='{BADGE_DOT_COLOR}'>{notif_circle(notif_count)}</span>"
+           if (BADGE_CLOCK_DOT and notif_count > 0) else "")
+    return badge_text(dot, now, more).lstrip()
+
+
+def tt_clock(s: State):
+    """Tooltip for the clock state: big time, date, and what is waiting."""
+    now = datetime.now()
+    n = s.notif_count
+    waiting = f"{n} notification{'s' if n != 1 else ''} waiting" if n else "nothing waiting"
+    return tooltip("", now.strftime(BADGE_CLOCK_DATE), waiting, "",
+                   cap=s.cap, stat=s.stat, uptime_str=s.uptime_str, metered=s.metered,
+                   hero=now.strftime(BADGE_CLOCK_FMT),
+                   dot_color=BADGE_DOT_COLOR if n else None)
 
 
 def render_badge(s: State):
@@ -1491,11 +1336,15 @@ def render_badge(s: State):
     scored.sort(key=lambda item: -item[0])
 
     if not scored:
+        if BADGE_CLOCK:
+            return clock_badge_text(s.notif_count), "clock", tt_clock(s)
         if not BADGE_IDLE_TIME:
             return badge_text(IDLE_BADGE_TEXT, ""), "idle", ""
         now = datetime.now().strftime(BADGE_IDLE_TIME_FMT)
         tip = tt_battery(s.stat, s.cap, "", s.time_str, s.uptime_str, s.metered, BADGE_CELLS)
         return badge_text("", now), "idle", tip
+
+    URGENT = {"temp-warning", "auth-waiting", "critical", "screen-recording", "hardware-alert"}
 
     _, name, icon, num_fn, tip = scored[0]
     others = scored[1:]
@@ -1510,212 +1359,47 @@ def render_badge(s: State):
         also = f"<span alpha='45%' size='small'>also: {html.escape(labels)}</span>"
         tip = f"{tip}\n{also}" if tip else also
 
+    # Clock with a notification dot: the time stays visible even while music
+    # or chat is running; a ● marks waiting notifications. Urgent layers
+    # (temp/auth/critical/recording/hardware) still take over the badge.
+    if BADGE_CLOCK and name not in URGENT:
+        tip = tt_clock(s)
+        if BADGE_TT_LIST_OTHERS and others:
+            labels = ", ".join(STATE_LABELS.get(o[1], o[1]) for o in others)
+            tip += f"\n<span alpha='45%' size='small'>also: {html.escape(labels)}</span>"
+        return clock_badge_text(s.notif_count, more), "clock", tip
+
     return badge_text(icon, num_fn(), more), name, tip
 
 
-# ── Main ───────────────────────────────────────────────────
+# ── Entry point ────────────────────────────────────────────
 def main():
-    s = gather_state()
-    text, cls, tip = render_island(s)
-    print(json.dumps({"text": text, "class": cls, "tooltip": tip}))
+    """No args: island. --extra: badge. The rest run a click or scroll action."""
+    if len(sys.argv) == 1:
+        s = gather_state()
+        text, cls, tip = render_island(s)
+        print(json.dumps({"text": text, "class": cls, "tooltip": tip}))
+        return
 
-
-if __name__ == "__main__" and len(sys.argv) == 1:
-    main()
-    sys.exit(0)
-
-# ── Argument dispatch ──────────────────────────────────────
-if len(sys.argv) > 1:
     arg = sys.argv[1]
-
-    if arg == "--cava-stream":
-        run_cava_stream()
-        sys.exit(0)
-
-    if arg == "--cava-daemon":
-        run_cava_daemon()
-        sys.exit(0)
-
-    if arg == "--play-pause":
-        s = gather_state()
-        action_left(s.island, s.m)
-        sys.exit(0)
-
-    if arg == "--next":
-        s = gather_state()
-        action_right(s.island, s.m)
-        sys.exit(0)
-
-    if arg == "--seek-forward":
-        s = gather_state()
-        action_scroll(s.island, +1, s.m)
-        sys.exit(0)
-
-    if arg == "--seek-back":
-        s = gather_state()
-        action_scroll(s.island, -1, s.m)
-        sys.exit(0)
-
     if arg == "--extra":
         s = gather_state()
         text, cls, tip = render_badge(s)
         print(json.dumps({"text": text, "class": cls, "tooltip": tip}))
-        sys.exit(0)
+        return
 
-
-def make_island(s):
-    """Build the island (compact status line) content."""
-    if s.island == "charger-flash":
-        return {
-            "text": f"{s.cap}% {BADGE_ICON['charging']}",
-            "tooltip": tt_charger_plug(s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "charger-flash"
-        }
-    if s.island == "charger-window":
-        return {
-            "text": f"{s.cap}% {BADGE_ICON['plugged']}",
-            "tooltip": tt_charger_unplug(s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "charger-window"
-        }
-    if s.island == "temp-warning":
-        return {
-            "text": f"{s.temp_msg}",
-            "tooltip": tt_temp(s.temp_msg, s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "temp-warning"
-        }
-    if s.island == "auth-waiting":
-        return {
-            "text": BADGE_ICON['auth-waiting'],
-            "tooltip": tt_auth(s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "auth-waiting"
-        }
-    if s.island == "critical":
-        return {
-            "text": f"{s.cap}% {BADGE_ICON['critical']}",
-            "tooltip": tt_critical(s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "critical"
-        }
-    if s.island == "screen-recording":
-        return {
-            "text": f"{s.rec_duration} {BADGE_ICON['screen-recording']}",
-            "tooltip": tt_recording(s.rec_duration, s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "screen-recording"
-        }
-    if s.island == "bt-flash":
-        return {
-            "text": f"{_COUNTS['bt']} {s.bt_icon}",
-            "tooltip": tt_bt(s.bt_icon, s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "bt-flash"
-        }
-    if s.island == "usb-flash":
-        return {
-            "text": f"{_COUNTS['usb']} {s.usb_icon}",
-            "tooltip": tt_usb(s.usb_icon, s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "usb-flash"
-        }
-    if s.island == "music":
-        levels = None if s.m["status"] == "Paused" else read_cava_levels()
-        if levels:
-            bar_text = cava_bar(levels)
-            icon = BADGE_ICON['music']
-        else:
-            pct = min(1.0, max(0.0, s.m["position"] / s.m["length"])) if s.m["length"] > 0 else 0.0
-            bar_text = make_bar(pct * BAR_WIDTH_COMPACT, BAR_WIDTH_COMPACT)
-            icon = BADGE_ICON['music']
-        
-        return {
-            "text": f"{icon} {bar_text}",
-            "tooltip": tt_music(s.m, s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "music"
-        }
-    if s.island == "music-paused":
-        return {
-            "text": BADGE_ICON['music-paused'],
-            "tooltip": tt_music(s.m, s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "music-paused"
-        }
-    if s.island == "dnd":
-        return {
-            "text": f"{s.notif_count} {BADGE_ICON['dnd']}",
-            "tooltip": tt_dnd(s.notif_count, s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "dnd"
-        }
-    if s.island == "notification":
-        return {
-            "text": f"{min(s.notif_count, NOTIF_BAR_MAX):2d} {BADGE_ICON['notification']}",
-            "tooltip": tt_notification(s.notif_count, s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "notification"
-        }
-    # Battery fallback
-    if s.stat == "Charging":
-        return {
-            "text": f"{s.cap}% {BADGE_ICON['charging']}",
-            "tooltip": tt_charger_plug(s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "charging"
-        }
-    if s.stat == "Full":
-        return {
-            "text": f"{s.cap}% {BADGE_ICON['full']}",
-            "tooltip": tt_battery(s.stat, s.cap, "", s.uptime_str, s.metered),
-            "class": "full"
-        }
-    if s.stat == "Not charging":
-        return {
-            "text": f"{s.cap}% {BADGE_ICON['plugged']}",
-            "tooltip": tt_battery(s.stat, s.cap, "", s.uptime_str, s.metered),
-            "class": "plugged"
-        }
-    if s.cap < LOW_BAT_THRESHOLD:
-        return {
-            "text": f"{s.cap}% {BADGE_ICON['discharging']}",
-            "tooltip": tt_critical(s.cap, s.stat, s.uptime_str, s.metered),
-            "class": "critical"
-        }
-    # Normal discharging
-    return {
-        "text": f"{s.cap}% {BADGE_ICON['discharging']}",
-        "tooltip": tt_battery(s.stat, s.cap, "", s.uptime_str, s.metered),
-        "class": "discharging"
+    actions = {
+        "--play-pause":   lambda s: action_left(s.island, s.m),
+        "--next":         lambda s: action_right(s.island, s.m),
+        "--seek-forward": lambda s: action_scroll(s.island, +1, s.m),
+        "--seek-back":    lambda s: action_scroll(s.island, -1, s.m),
     }
+    if arg in actions:
+        actions[arg](gather_state())
+        return
 
-
-def make_badge(s):
-    """Build the badge (tooltip with overflow count) content."""
-    if s.island in layer_flags(s).keys():
-        # Return empty badge - show tooltip only
-        return {"text": "", "tooltip": "", "class": ""}
-    
-    # Build overflow indicator
-    other_count = 0
-    for name, active in layer_flags(s).items():
-        if active and name != s.island:
-            other_count += 1
-    
-    if other_count > 0 and BADGE_SHOW_OVERFLOW:
-        overflow = BADGE_OVERFLOW_FMT.format(n=other_count)
-        return {"text": f"{overflow}", "tooltip": "", "class": "overflow"}
-    
-    return {"text": "", "tooltip": "", "class": ""}
-
-
-def main():
-    """Main entry point for the waybar module."""
-    import argparse
-    
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--extra", action="store_true", help="Show extra badge info")
-    args = parser.parse_args()
-    
-    s = gather_state()
-    
-    if args.extra:
-        # Extra badge mode
-        result = make_badge(s)
-    else:
-        # Island mode
-        result = make_island(s)
-    
-    print(json.dumps(result))
+    print(f"adaptive.py: unknown argument {arg!r}", file=sys.stderr)
+    sys.exit(2)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ local alt_mod = "ALT"
 local TERMINAL = "kitty"
 local EDITOR = "nvim"
 local EXPLORER = "nautilus"
-local BROWSER = "helcanium"
+local BROWSER = "firefox"
 local OMNIAPPS = "bash ~/.config/rofi/scripts/omniapps"
 local SCREENSHOT = "bash ~/.config/rofi/scripts/omniscreenshot"
 local OMNIKEYS = "bash ~/.config/rofi/scripts/omnicheatsheet"
@@ -151,12 +151,10 @@ hl.bind("XF86Calculator", hl.dsp.exec_cmd("bash ~/.local/bin/asterisk"))
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd(BROWSER)) -- browser
 hl.bind(main_mod .. " + E", hl.dsp.exec_cmd(EXPLORER)) -- file explorer
 hl.bind(main_mod .. " + N", hl.dsp.exec_cmd("swaync-client -t")) -- notifications
-hl.bind(main_mod .. " + SHIFT + N", hl.dsp.exec_cmd("bash ~/.config/rofi/scripts/omniscreenshot")) -- ask snib about screen
 
 -- --- System ---
 hl.bind(main_mod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock")) -- lock (no stacking)
 hl.bind(main_mod .. " + SHIFT + R", hl.dsp.exec_cmd("~/rotate.sh")) -- rotate screen
-hl.bind(main_mod .. " + SHIFT + G", hl.dsp.exec_cmd("~/toggle-res.sh")) -- toggle game resolution (1280x720 <-> desktop)
 hl.bind(main_mod .. " + SHIFT + K", hl.dsp.exec_cmd("killall -SIGUSR1 waybar")) -- toggle waybar
 hl.bind("CONTROL + ALT + Delete", hl.dsp.exec_cmd("pkill rofi || " .. power_menu)) -- power menu
 hl.bind(main_mod .. " + SHIFT + Escape", hl.dsp.exec_cmd("~/.local/bin/panic-kill.sh")) -- panic kill
@@ -200,10 +198,10 @@ hl.bind(main_mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- --- Screenshot / Tools ---
-for _, key in ipairs({ "Menu", "Print" }) do
-	hl.bind(key, hl.dsp.exec_cmd(SCREENSHOT))
-	hl.bind("SHIFT + " .. key, hl.dsp.exec_cmd(REGION_SHOT))
-	hl.bind("CONTROL + " .. key, hl.dsp.exec_cmd(REGION_SHOT_CLIP))
+for _, key in ipairs({ "Menu", "Print", "code:133" }) do
+    hl.bind(key, hl.dsp.exec_cmd(SCREENSHOT))
+    hl.bind("SHIFT + " .. key, hl.dsp.exec_cmd(REGION_SHOT))
+    hl.bind("CONTROL + " .. key, hl.dsp.exec_cmd(REGION_SHOT_CLIP))
 end
 hl.bind(main_mod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a")) -- colour picker to clipboard
 
