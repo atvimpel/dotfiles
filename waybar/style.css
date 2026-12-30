@@ -1,12 +1,5 @@
 @import 'theme.css';
 
-/*
- * Waybar style
- *   text font : Google Sans Flex
- *   icon/mono : JetBrains Mono Nerd Font Propo
- *   radii     : 4px inner edges, 14px pill ends, 12px popups
- */
-
 * {
     font-family: "Google Sans Flex";
     min-height: 0;
@@ -100,9 +93,7 @@ window#waybar {
 
 /* ── Hover: every clickable block lights up in primary ───── */
 #window:hover,
-#custom-menu:hover,
-#custom-adaptive-extra:hover,
-#custom-adaptive:hover,
+#group-adaptive:hover,
 #custom-updates:hover,
 #submap:hover,
 #group-system:hover,
@@ -118,45 +109,6 @@ window#waybar {
     color: @primary;
 }
 
-/* ── Adaptive island states ──────────────────────────────── */
-#custom-adaptive.charging,
-#custom-adaptive.plugged,
-#custom-adaptive.full,
-#custom-adaptive.music,
-#custom-adaptive.auth-waiting,
-#custom-adaptive.hardware-alert,
-#custom-adaptive.bt-flash,
-#custom-adaptive.usb-flash {
-    background: @primary;
-    color: @on_primary;
-}
-
-#custom-adaptive.temp-warning,
-#custom-adaptive.screen-recording,
-#custom-adaptive.critical {
-    background: @error;
-    color: @on_error;
-}
-
-#custom-adaptive.music-paused {
-    background: @surface_variant;
-    color: @on_surface_variant;
-    font-weight: 700;
-}
-
-/* ── Adaptive badge states (the "+N" and clock badge) ────── */
-#custom-adaptive-extra.temp-warning,
-#custom-adaptive-extra.screen-recording,
-#custom-adaptive-extra.critical {
-    background: @error;
-    color: @on_error;
-}
-
-#custom-adaptive-extra.auth-waiting,
-#custom-adaptive-extra.hardware-alert {
-    background: @primary;
-    color: @on_primary;
-}
 
 /* ── Updates ─────────────────────────────────────────────── */
 #custom-updates.update {

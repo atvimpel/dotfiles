@@ -156,6 +156,7 @@ hl.bind(main_mod .. " + N", hl.dsp.exec_cmd("swaync-client -t")) -- notification
 hl.bind(main_mod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock")) -- lock (no stacking)
 hl.bind(main_mod .. " + SHIFT + R", hl.dsp.exec_cmd("~/rotate.sh")) -- rotate screen
 hl.bind(main_mod .. " + SHIFT + K", hl.dsp.exec_cmd("killall -SIGUSR1 waybar")) -- toggle waybar
+hl.bind(main_mod .. " + H", hl.dsp.exec_cmd("pgrep -x waybar >/dev/null && pkill waybar || waybar &")) -- hide/show all waybars
 hl.bind("CONTROL + ALT + Delete", hl.dsp.exec_cmd("pkill rofi || " .. power_menu)) -- power menu
 hl.bind(main_mod .. " + SHIFT + Escape", hl.dsp.exec_cmd("~/.local/bin/panic-kill.sh")) -- panic kill
 hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("pidof hyprlock || hyprlock &"), { locked = true })

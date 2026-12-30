@@ -69,9 +69,9 @@ hl.config({
 		rounding_power = 2,
 
 		blur = {
-			enabled = false,
-			passes = 1,
-			size = 3,
+			enabled = true,
+			passes = 2,
+			size = 5,
 			new_optimizations = true,
 			xray = false,
 			popups = true,

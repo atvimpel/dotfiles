@@ -49,7 +49,7 @@ ISLAND_PRIORITY = [
 # ── Idle state (battery fallback, nothing else going on) ───
 # the island also gets an "idle" css class in this state, e.g. #custom-island.idle
 IDLE_SHOW_PERCENT   = True       # True = icon + value + bar
-IDLE_SHOW_BAR       = True
+IDLE_SHOW_BAR       = False
 IDLE_PERCENT_BELOW  = 30         # show the percentage anyway under this charge
 IDLE_ALPHA          = None       # e.g. "70%" to dim the whole island when idle
 
